@@ -1,0 +1,151 @@
+{
+  "descripcion": "Preferencias docentes anonimizadas de ITIID anotadas por el equipo para medir Precisión, Recall y F1 (R5).",
+  "casos": [
+    {
+      "id": "PREF-01",
+      "texto": "El docente D01 no puede los miércoles en todo el día.",
+      "referencia": [
+        {
+          "tipo": "no_disponible",
+          "docente": "D01",
+          "dias": [
+            3
+          ],
+          "inicio": "00:00",
+          "fin": "24:00"
+        }
+      ]
+    },
+    {
+      "id": "PREF-02",
+      "texto": "El docente D02 prefiere dar clases lunes y martes de 07:00 a 11:00.",
+      "referencia": [
+        {
+          "tipo": "prefiere",
+          "docente": "D02",
+          "dias": [
+            1,
+            2
+          ],
+          "inicio": "07:00",
+          "fin": "11:00"
+        }
+      ]
+    },
+    {
+      "id": "PREF-03",
+      "texto": "El docente D03 no está disponible los viernes de 12:00 a 15:00.",
+      "referencia": [
+        {
+          "tipo": "no_disponible",
+          "docente": "D03",
+          "dias": [
+            5
+          ],
+          "inicio": "12:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "PREF-04",
+      "texto": "Para la asignatura FIA-701 se prefiere usar el salón LAB-IA los lunes y miércoles de 08:00 a 12:00.",
+      "referencia": [
+        {
+          "tipo": "prefiere",
+          "asignatura": "FIA-701",
+          "dias": [
+            1,
+            3
+          ],
+          "inicio": "08:00",
+          "fin": "12:00"
+        },
+        {
+          "tipo": "prefiere",
+          "salon": "LAB-IA",
+          "dias": [
+            1,
+            3
+          ],
+          "inicio": "08:00",
+          "fin": "12:00"
+        }
+      ]
+    },
+    {
+      "id": "PREF-05",
+      "texto": "El laboratorio LAB-IA no está disponible los martes de 11:00 a 14:00 por mantenimiento.",
+      "referencia": [
+        {
+          "tipo": "no_disponible",
+          "salon": "LAB-IA",
+          "dias": [
+            2
+          ],
+          "inicio": "11:00",
+          "fin": "14:00"
+        }
+      ]
+    },
+    {
+      "id": "PREF-06",
+      "texto": "El docente D04 prefiere los jueves de 09:00 a 13:00 y no puede los martes todo el día.",
+      "referencia": [
+        {
+          "tipo": "prefiere",
+          "docente": "D04",
+          "dias": [
+            4
+          ],
+          "inicio": "09:00",
+          "fin": "13:00"
+        },
+        {
+          "tipo": "no_disponible",
+          "docente": "D04",
+          "dias": [
+            2
+          ],
+          "inicio": "00:00",
+          "fin": "24:00"
+        }
+      ]
+    },
+    {
+      "id": "PREF-07",
+      "texto": "El docente D05 no puede lunes ni jueves de 07:00 a 09:00.",
+      "referencia": [
+        {
+          "tipo": "no_disponible",
+          "docente": "D05",
+          "dias": [
+            1,
+            4
+          ],
+          "inicio": "07:00",
+          "fin": "09:00"
+        }
+      ]
+    },
+    {
+      "id": "PREF-08",
+      "texto": "El aula A-101 se prefiere de lunes a viernes de 07:00 a 13:00.",
+      "referencia": [
+        {
+          "tipo": "prefiere",
+          "salon": "A-101",
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "13:00"
+        }
+      ]
+    }
+  ]
+}

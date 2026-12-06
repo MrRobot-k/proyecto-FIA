@@ -1,0 +1,885 @@
+{
+  "version": "1.0",
+  "id": "I3",
+  "nombre": "ITIID Programa Completo (Recursos Compartidos)",
+  "descripcion": "Cuatrimestres 1.º, 4.º y 7.º de ITIID con franjas ya ocupadas de docentes y laboratorios compartidos.",
+  "docentes": [
+    {
+      "id": "D01",
+      "nombre": "Docente 01 (ITIID-IA)",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "15:00"
+        },
+        {
+          "dias": [
+            2
+          ],
+          "inicio": "07:00",
+          "fin": "11:00"
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "nombre": "Docente 02 (ITIID-SW)",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "nombre": "Docente 03 (ITIID-BD)",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "15:00"
+        },
+        {
+          "dias": [
+            4
+          ],
+          "inicio": "12:00",
+          "fin": "16:00"
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "nombre": "Docente 04 (ITIID-SEG)",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "nombre": "Docente 05 (Común-Ética)",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "inicio": "08:00",
+          "fin": "14:00"
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "nombre": "Docente 06 (Común-Mate)",
+      "franjas": [
+        {
+          "dias": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "14:00"
+        },
+        {
+          "dias": [
+            1
+          ],
+          "inicio": "10:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "nombre": "Docente 07 (ITIID-Prog)",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "nombre": "Docente 08 (ITIID-Redes)",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "08:00",
+          "fin": "16:00"
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "nombre": "Docente 09 (ITIID-Web)",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "inicio": "08:00",
+          "fin": "15:00"
+        }
+      ]
+    }
+  ],
+  "asignaturas": [
+    {
+      "id": "MAT-101",
+      "nombre": "Álgebra Lineal",
+      "horas_semanales": 4,
+      "docentes": [
+        "D06"
+      ],
+      "grupo": "ITIID-1A",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "PRG-102",
+      "nombre": "Fundamentos de Programación",
+      "horas_semanales": 5,
+      "docentes": [
+        "D07"
+      ],
+      "grupo": "ITIID-1A",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "INT-103",
+      "nombre": "Introducción a las TI",
+      "horas_semanales": 3,
+      "docentes": [
+        "D05",
+        "D07"
+      ],
+      "grupo": "ITIID-1A",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "ING-104",
+      "nombre": "Inglés I",
+      "horas_semanales": 3,
+      "docentes": [
+        "D05"
+      ],
+      "grupo": "ITIID-1A",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "EST-401",
+      "nombre": "Estructuras de Datos",
+      "horas_semanales": 4,
+      "docentes": [
+        "D07"
+      ],
+      "grupo": "ITIID-4A",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "RED-402",
+      "nombre": "Redes de Computadoras",
+      "horas_semanales": 4,
+      "docentes": [
+        "D08"
+      ],
+      "grupo": "ITIID-4A",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "WEB-403",
+      "nombre": "Programación Web",
+      "horas_semanales": 4,
+      "docentes": [
+        "D09"
+      ],
+      "grupo": "ITIID-4A",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "PRB-404",
+      "nombre": "Probabilidad y Estadística",
+      "horas_semanales": 3,
+      "docentes": [
+        "D06"
+      ],
+      "grupo": "ITIID-4A",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "FIA-701",
+      "nombre": "Fundamentos de Inteligencia Artificial",
+      "horas_semanales": 4,
+      "docentes": [
+        "D01"
+      ],
+      "grupo": "ITIID-7A",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "ISW-702",
+      "nombre": "Ingeniería de Software",
+      "horas_semanales": 4,
+      "docentes": [
+        "D02"
+      ],
+      "grupo": "ITIID-7A",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "BDA-703",
+      "nombre": "Bases de Datos Avanzadas",
+      "horas_semanales": 4,
+      "docentes": [
+        "D03"
+      ],
+      "grupo": "ITIID-7A",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "SEG-704",
+      "nombre": "Seguridad Informática",
+      "horas_semanales": 4,
+      "docentes": [
+        "D04"
+      ],
+      "grupo": "ITIID-7A",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "15:00"
+        }
+      ]
+    }
+  ],
+  "salones": [
+    {
+      "id": "A-101",
+      "nombre": "Aula A-101",
+      "capacidad": 35,
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "16:00"
+        }
+      ]
+    },
+    {
+      "id": "A-102",
+      "nombre": "Aula A-102",
+      "capacidad": 35,
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "16:00"
+        }
+      ]
+    },
+    {
+      "id": "A-103",
+      "nombre": "Aula A-103 (Compartida)",
+      "capacidad": 35,
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "16:00"
+        },
+        {
+          "dias": [
+            3
+          ],
+          "inicio": "10:00",
+          "fin": "16:00"
+        }
+      ]
+    },
+    {
+      "id": "LAB-IA",
+      "nombre": "Lab. Cómputo e IA (Compartido)",
+      "capacidad": 30,
+      "franjas": [
+        {
+          "dias": [
+            1,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "16:00"
+        },
+        {
+          "dias": [
+            2
+          ],
+          "inicio": "07:00",
+          "fin": "11:00"
+        },
+        {
+          "dias": [
+            2
+          ],
+          "inicio": "14:00",
+          "fin": "16:00"
+        }
+      ]
+    },
+    {
+      "id": "LAB-RED",
+      "nombre": "Lab. Redes y Sistemas (Compartido)",
+      "capacidad": 30,
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "16:00"
+        },
+        {
+          "dias": [
+            4
+          ],
+          "inicio": "12:00",
+          "fin": "16:00"
+        }
+      ]
+    }
+  ],
+  "asignaciones": [],
+  "asignaciones_manual": [
+    {
+      "asignatura": "SEG-704",
+      "docente": "D04",
+      "salon": "LAB-IA",
+      "dia": 1,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "SEG-704",
+      "docente": "D04",
+      "salon": "A-102",
+      "dia": 1,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "WEB-403",
+      "docente": "D09",
+      "salon": "A-101",
+      "dia": 1,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "SEG-704",
+      "docente": "D04",
+      "salon": "LAB-IA",
+      "dia": 1,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "WEB-403",
+      "docente": "D09",
+      "salon": "A-103",
+      "dia": 1,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "SEG-704",
+      "docente": "D04",
+      "salon": "LAB-RED",
+      "dia": 1,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "WEB-403",
+      "docente": "D09",
+      "salon": "A-103",
+      "dia": 1,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "WEB-403",
+      "docente": "D09",
+      "salon": "LAB-IA",
+      "dia": 1,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "PRB-404",
+      "docente": "D06",
+      "salon": "A-102",
+      "dia": 1,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "PRB-404",
+      "docente": "D06",
+      "salon": "A-102",
+      "dia": 1,
+      "inicio": "14:00"
+    },
+    {
+      "asignatura": "INT-103",
+      "docente": "D07",
+      "salon": "LAB-RED",
+      "dia": 2,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "INT-103",
+      "docente": "D07",
+      "salon": "LAB-IA",
+      "dia": 2,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "INT-103",
+      "docente": "D05",
+      "salon": "A-103",
+      "dia": 2,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "PRG-102",
+      "docente": "D07",
+      "salon": "LAB-IA",
+      "dia": 2,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "PRG-102",
+      "docente": "D07",
+      "salon": "A-101",
+      "dia": 2,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "PRG-102",
+      "docente": "D07",
+      "salon": "LAB-RED",
+      "dia": 2,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "PRG-102",
+      "docente": "D07",
+      "salon": "A-103",
+      "dia": 2,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "PRG-102",
+      "docente": "D07",
+      "salon": "A-103",
+      "dia": 2,
+      "inicio": "14:00"
+    },
+    {
+      "asignatura": "BDA-703",
+      "docente": "D03",
+      "salon": "LAB-RED",
+      "dia": 3,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "BDA-703",
+      "docente": "D03",
+      "salon": "A-101",
+      "dia": 3,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "BDA-703",
+      "docente": "D03",
+      "salon": "LAB-IA",
+      "dia": 3,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "ING-104",
+      "docente": "D05",
+      "salon": "A-102",
+      "dia": 3,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "BDA-703",
+      "docente": "D03",
+      "salon": "LAB-IA",
+      "dia": 3,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ING-104",
+      "docente": "D05",
+      "salon": "A-101",
+      "dia": 3,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ING-104",
+      "docente": "D05",
+      "salon": "A-101",
+      "dia": 3,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "RED-402",
+      "docente": "D08",
+      "salon": "LAB-IA",
+      "dia": 3,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "RED-402",
+      "docente": "D08",
+      "salon": "A-103",
+      "dia": 3,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "RED-402",
+      "docente": "D08",
+      "salon": "A-101",
+      "dia": 3,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "RED-402",
+      "docente": "D08",
+      "salon": "LAB-IA",
+      "dia": 3,
+      "inicio": "14:00"
+    },
+    {
+      "asignatura": "MAT-101",
+      "docente": "D06",
+      "salon": "LAB-IA",
+      "dia": 4,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "MAT-101",
+      "docente": "D06",
+      "salon": "LAB-IA",
+      "dia": 4,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "MAT-101",
+      "docente": "D06",
+      "salon": "A-103",
+      "dia": 4,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "MAT-101",
+      "docente": "D06",
+      "salon": "A-102",
+      "dia": 4,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "EST-401",
+      "docente": "D07",
+      "salon": "A-101",
+      "dia": 4,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "EST-401",
+      "docente": "D07",
+      "salon": "A-102",
+      "dia": 4,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "EST-401",
+      "docente": "D07",
+      "salon": "A-102",
+      "dia": 4,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "EST-401",
+      "docente": "D07",
+      "salon": "A-103",
+      "dia": 4,
+      "inicio": "14:00"
+    },
+    {
+      "asignatura": "ISW-702",
+      "docente": "D02",
+      "salon": "A-103",
+      "dia": 5,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ISW-702",
+      "docente": "D02",
+      "salon": "A-101",
+      "dia": 5,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ISW-702",
+      "docente": "D02",
+      "salon": "A-102",
+      "dia": 5,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "FIA-701",
+      "docente": "D01",
+      "salon": "LAB-RED",
+      "dia": 5,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "FIA-701",
+      "docente": "D01",
+      "salon": "A-101",
+      "dia": 5,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "FIA-701",
+      "docente": "D01",
+      "salon": "A-101",
+      "dia": 5,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "FIA-701",
+      "docente": "D01",
+      "salon": "A-103",
+      "dia": 5,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "PRB-404",
+      "docente": "D06",
+      "salon": "A-102",
+      "dia": 5,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ISW-702",
+      "docente": "D02",
+      "salon": "A-101",
+      "dia": 5,
+      "inicio": "14:00"
+    }
+  ]
+}

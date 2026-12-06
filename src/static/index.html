@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITIID · Sistema Inteligente de Horarios</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #dbe2ea;
+      --navy: #0f2942;
+      --navy-hover: #1a3d5f;
+      --accent: #0284c7;
+      --ok-bg: #ecfdf5;
+      --ok-fg: #065f46;
+      --ok-bd: #a7f3d0;
+      --warn-bg: #fffbeb;
+      --warn-fg: #92400e;
+      --warn-bd: #fde68a;
+      --err-bg: #fef2f2;
+      --err-fg: #991b1b;
+      --err-bd: #fecaca;
+      --radius: 8px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 3px solid var(--accent);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    header p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .pill-dark { background: rgba(255,255,255,0.12); color: #e2e8f0; border-color: rgba(255,255,255,0.18); }
+    .pill-ok { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-bd); }
+    .pill-err { background: var(--err-bg); color: var(--err-fg); border-color: var(--err-bd); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn-fg); border-color: var(--warn-bd); }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 18px 20px 40px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--ink); border-color: #94a3b8; }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card h3 {
+      margin: 12px 0 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 140px;
+    }
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    select, input[type="number"], input[type="text"], textarea {
+      font-family: var(--sans);
+      font-size: 13px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--ink);
+    }
+    textarea { width: 100%; min-height: 90px; resize: vertical; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-alt); border-color: #94a3b8; }
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-hover); }
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-accent:hover:not(:disabled) { filter: brightness(0.95); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+    .kpi .label { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    .kpi .val { font-size: 20px; font-weight: 700; font-family: var(--mono); margin-top: 2px; color: var(--navy); }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding: 7px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th:last-child, td:last-child { border-right: none; }
+    tr:last-child td { border-bottom: none; }
+    th {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    tbody tr:nth-child(even) { background: var(--surface-alt); }
+    td.hora-col {
+      font-family: var(--mono);
+      font-weight: 700;
+      background: #f1f5f9;
+      white-space: nowrap;
+      width: 72px;
+      text-align: center;
+    }
+    .slot-chip {
+      display: block;
+      background: #e0f2fe;
+      border: 1px solid #bae6fd;
+      color: #0c4a6e;
+      border-radius: 4px;
+      padding: 3px 6px;
+      margin-bottom: 3px;
+      font-size: 11.5px;
+      line-height: 1.3;
+    }
+    .slot-chip:last-child { margin-bottom: 0; }
+    .empty-cell { color: #94a3b8; text-align: center; }
+
+    .subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .subtab-btn {
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 999px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .subtab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .alert {
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .alert-ok { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok-fg); }
+    .alert-err { background: var(--err-bg); border-color: var(--err-bd); color: var(--err-fg); }
+    .alert-warn { background: var(--warn-bg); border-color: var(--warn-bd); color: var(--warn-fg); }
+
+    pre.codebox {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 12px;
+      margin: 8px 0 0;
+      max-height: 300px;
+    }
+
+    .bar-bg {
+      background: #e2e8f0;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      min-width: 90px;
+    }
+    .bar-fill {
+      background: var(--accent);
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>ITIID · Sistema Inteligente de Generación de Horarios</h1>
+      <p>Motor de optimización (CP-SAT, Algoritmo Genético, Búsqueda Local MRV) + Validador Oficial + Asistente LLM (R5/R6)</p>
+    </div>
+    <div class="header-meta">
+      <span id="hdrInstancia" class="pill pill-dark">Sin instancia</span>
+      <span id="hdrEstado" class="pill pill-dark">Sin horario</span>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav class="nav-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-datos">1. Datos e Instancias (R1)</button>
+      <button class="tab-btn" data-tab="tab-horarios">2. Generador y Sábanas (R1–R4)</button>
+      <button class="tab-btn" data-tab="tab-comparar">3. Comparativa y Posiciones</button>
+      <button class="tab-btn" data-tab="tab-llm">4. Asistente LLM: Preferencias y Conflictos (R5/R6)</button>
+    </nav>
+
+    <!-- TAB 1: DATOS E INSTANCIAS -->
+    <section id="tab-datos" class="panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Instancias del Kit Común (I1–I4)</h2>
+          <div class="toolbar">
+            <div class="field" style="flex:1;">
+              <label for="selInstancia">Seleccionar instancia</label>
+              <select id="selInstancia"></select>
+            </div>
+            <button class="btn btn-primary" id="btnCargarInst">Cargar instancia</button>
+          </div>
+          <p id="instDesc" style="color:var(--muted); margin:10px 0 0;"></p>
+        </div>
+
+        <div class="card">
+          <h2>Importar desde Excel (R1)</h2>
+          <div class="toolbar">
+            <div class="field" style="flex:1;">
+              <label for="fileExcel">Archivo .xlsx (hojas: docentes, asignaturas, salones)</label>
+              <input type="file" id="fileExcel" accept=".xlsx" />
+            </div>
+            <button class="btn btn-primary" id="btnSubirExcel">Importar Excel</button>
+            <a class="btn" href="/api/plantilla-excel" download="plantilla_itiid.xlsx">Descargar Plantilla</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="datosAlertas"></div>
+
+      <div class="kpi-grid" id="datosKpis">
+        <div class="kpi"><div class="label">Docentes</div><div class="val" id="kDoc">-</div></div>
+        <div class="kpi"><div class="label">Asignaturas</div><div class="val" id="kAsig">-</div></div>
+        <div class="kpi"><div class="label">Salones / Aulas</div><div class="val" id="kSal">-</div></div>
+        <div class="kpi"><div class="label">Horas semanales</div><div class="val" id="kHrs">-</div></div>
+        <div class="kpi"><div class="label">Restricciones extra</div><div class="val" id="kRest">0</div></div>
+      </div>
+
+      <div class="card">
+        <h2>Detalle de Entidades Cargadas</h2>
+        <div class="subtabs">
+          <button class="subtab-btn active" data-ent="asignaturas">Asignaturas</button>
+          <button class="subtab-btn" data-ent="docentes">Docentes</button>
+          <button class="subtab-btn" data-ent="salones">Salones</button>
+          <button class="subtab-btn" data-ent="restricciones">Restricciones R5/R6</button>
+        </div>
+        <div class="table-wrap" id="tablaEntidades"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: GENERADOR Y HORARIOS -->
+    <section id="tab-horarios" class="panel">
+      <div class="card">
+        <h2>Configuración del Optimizador (El motor y el validador deciden)</h2>
+        <div class="toolbar">
+          <div class="field">
+            <label for="selMetodo">Método</label>
+            <select id="selMetodo">
+              <option value="cpsat">OR-Tools CP-SAT (R2)</option>
+              <option value="genetico">Algoritmo Genético · 10 corridas (R3)</option>
+              <option value="busqueda_local">Búsqueda Local + Backtracking MRV (R4)</option>
+              <option value="manual">Horario Manual de Referencia</option>
+              <option value="llm_directo">LLM Directo + Validador (R6 / P1)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="selEscenario">Escenario de Pesos</label>
+            <select id="selEscenario">
+              <option value="C">C · Equilibrio (Est=10, Doc=10)</option>
+              <option value="A">A · Prioridad Estudiantes (Est=20, Doc=5)</option>
+              <option value="B">B · Prioridad Docentes (Est=5, Doc=20)</option>
+            </select>
+          </div>
+          <div class="field" style="min-width:105px;">
+            <label for="inpLimite">Límite (seg)</label>
+            <input type="number" id="inpLimite" value="10" min="1" max="120" step="1" />
+          </div>
+          <div class="field" style="min-width:170px;">
+            <label><input type="checkbox" id="chkReprogramar" /> Reprogramar (I4: mínimo cambio)</label>
+          </div>
+          <button class="btn btn-primary" id="btnResolver">Generar y Validar</button>
+          <button class="btn btn-accent" id="btnExpExcel" disabled>Exportar Excel (.xlsx)</button>
+          <button class="btn btn-accent" id="btnExpPdf" disabled>Exportar PDF (.pdf)</button>
+        </div>
+      </div>
+
+      <div id="solverStatus"></div>
+
+      <div class="kpi-grid" id="solverKpis" style="display:none;">
+        <div class="kpi"><div class="label">Validador</div><div class="val" id="mValido">-</div></div>
+        <div class="kpi"><div class="label">Violaciones Duras</div><div class="val" id="mDuras">-</div></div>
+        <div class="kpi"><div class="label">Penalización Blanda</div><div class="val" id="mBlanda">-</div></div>
+        <div class="kpi"><div class="label">Huecos Estudiantes</div><div class="val" id="mHEst">-</div></div>
+        <div class="kpi"><div class="label">Huecos Docentes</div><div class="val" id="mHDoc">-</div></div>
+        <div class="kpi"><div class="label">Tiempo (s)</div><div class="val" id="mTiempo">-</div></div>
+        <div class="kpi" id="kpiMovidas" style="display:none;"><div class="label">Sesiones Movidas</div><div class="val" id="mMovidas">-</div></div>
+      </div>
+
+      <div class="card" id="cardHorarios" style="display:none;">
+        <h2>Vistas de Horario (R1)</h2>
+        <div class="subtabs">
+          <button class="subtab-btn active" data-vista="sabana">Sábana General ITIID</button>
+          <button class="subtab-btn" data-vista="por_docente">Por Docente</button>
+          <button class="subtab-btn" data-vista="por_grupo">Por Grupo</button>
+          <button class="subtab-btn" data-vista="por_aula">Por Aula</button>
+          <select id="selFiltroVista" style="display:none; margin-left:auto;"></select>
+        </div>
+        <div id="contenedorVista"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: COMPARATIVA -->
+    <section id="tab-comparar" class="panel">
+      <div class="card">
+        <h2>Comparativa Justa y Tabla de Posiciones (Mismo Validador y Límite)</h2>
+        <div class="toolbar">
+          <div class="field">
+            <label for="cmpEscenario">Escenario</label>
+            <select id="cmpEscenario">
+              <option value="C">C · Equilibrio</option>
+              <option value="A">A · Estudiantes</option>
+              <option value="B">B · Docentes</option>
+            </select>
+          </div>
+          <div class="field" style="min-width:105px;">
+            <label for="cmpLimite">Límite (seg)</label>
+            <input type="number" id="cmpLimite" value="6" min="1" max="60" />
+          </div>
+          <div class="field">
+            <label><input type="checkbox" id="cmpIncluirLlm" /> Incluir LLM Directo (sin y con correcciones)</label>
+          </div>
+          <button class="btn btn-primary" id="btnComparar">Ejecutar Comparativa</button>
+        </div>
+      </div>
+      <div id="cmpResultado"></div>
+    </section>
+
+    <!-- TAB 4: LLM R5 & R6 -->
+    <section id="tab-llm" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>R5 · Extractor de Preferencias (Español → JSON)</h2>
+          <div class="field" style="margin-bottom:8px;">
+            <label for="selPrefEj">Cargar ejemplo anotado</label>
+            <select id="selPrefEj"><option value="">-- Seleccionar ejemplo --</option></select>
+          </div>
+          <textarea id="txtPref" placeholder="Ej: El docente D01 no puede los miércoles todo el día y D02 prefiere lunes de 07:00 a 10:00."></textarea>
+          <div class="toolbar" style="margin-top:10px;">
+            <label style="font-size:12px;"><input type="checkbox" id="chkOllama" /> Usar Ollama local</label>
+            <button class="btn btn-primary" id="btnR5Extraer">Extraer con LLM</button>
+            <button class="btn" id="btnR5Aplicar" disabled>Agregar al modelo</button>
+            <button class="btn btn-accent" id="btnR5EvalF1">Medir F1 por Tipo (Dataset R5)</button>
+          </div>
+          <div id="r5Salida"></div>
+        </div>
+
+        <div class="card">
+          <h2>R6 · Traductor de Cambios y Explicador de Conflictos</h2>
+          <div class="field" style="margin-bottom:8px;">
+            <label for="inpPedido">Pedido de cambio en lenguaje natural</label>
+            <input type="text" id="inpPedido" value="El docente D01 no puede los miércoles" />
+          </div>
+          <div class="toolbar">
+            <label style="font-size:12px;"><input type="checkbox" id="chkR6Llm" /> Traducir vía LLM (sino determinista)</label>
+            <button class="btn btn-primary" id="btnR6Traducir">Traducir y Reprogramar (R2)</button>
+            <button class="btn" id="btnR6Explicar">Explicar Conflictos / Horario Actual</button>
+          </div>
+          <div id="r6Salida"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const state = {
+      instancias: [],
+      preferenciasEj: [],
+      paquete: null,
+      vistas: null,
+      metricas: null,
+      ultimaR5: [],
+      entTab: "asignaturas",
+      vistaTab: "sabana",
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    // Navegación principal
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        $(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Subtabs entidades
+    document.querySelectorAll("[data-ent]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-ent]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.entTab = btn.dataset.ent;
+        renderEntidades();
+      });
+    });
+
+    // Subtabs vistas horario
+    document.querySelectorAll("[data-vista]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-vista]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.vistaTab = btn.dataset.vista;
+        renderVistaHorario(true);
+      });
+    });
+    $("selFiltroVista").addEventListener("change", () => renderVistaHorario(false));
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    async function init() {
+      const resp = await fetch("/api/instancias");
+      const data = await resp.json();
+      state.instancias = data.instancias || [];
+      state.preferenciasEj = data.preferencias || [];
+
+      const sel = $("selInstancia");
+      sel.innerHTML = state.instancias
+        .map((i) => `<option value="${esc(i.archivo)}">${esc(i.id)} — ${esc(i.nombre)} (${i.asignaturas} mat.)</option>`)
+        .join("");
+
+      const selP = $("selPrefEj");
+      selP.innerHTML = `<option value="">-- Seleccionar ejemplo anotado --</option>` +
+        state.preferenciasEj.map((p, idx) => `<option value="${idx}">${esc(p.id)}: ${esc(p.texto.slice(0, 60))}...</option>`).join("");
+
+      selP.addEventListener("change", () => {
+        if (selP.value !== "") $("txtPref").value = state.preferenciasEj[Number(selP.value)].texto;
+      });
+
+      if (state.instancias.length > 0) {
+        const i2 = state.instancias.find((x) => x.archivo.startsWith("I2")) || state.instancias[0];
+        sel.value = i2.archivo;
+        await cargarInstancia(i2.archivo);
+      }
+    }
+
+    async function cargarInstancia(archivo) {
+      const resp = await fetch(`/api/instancia/${encodeURIComponent(archivo)}`);
+      const data = await resp.json();
+      if (!resp.ok) {
+        alert(data.error || "Error al cargar instancia");
+        return;
+      }
+      aplicarPaquete(data.paquete, data.faltantes || [], data.vistas || null);
+    }
+
+    function aplicarPaquete(paq, faltantes = [], vistas = null) {
+      state.paquete = paq;
+      state.vistas = vistas;
+      state.metricas = null;
+      $("hdrInstancia").textContent = `${paq.id || "INST"} · ${paq.asignaturas.length} asig.`;
+      $("instDesc").textContent = paq.descripcion || "";
+      $("chkReprogramar").checked = Array.isArray(paq.asignaciones) && paq.asignaciones.length > 0;
+      if (paq.pedido_cambio) $("inpPedido").value = paq.pedido_cambio;
+
+      if (faltantes.length) {
+        $("datosAlertas").innerHTML = `<div class="alert alert-warn"><strong>Revisión de faltantes:</strong><ul>${faltantes.map((f) => `<li>${esc(f)}</li>`).join("")}</ul></div>`;
+      } else {
+        $("datosAlertas").innerHTML = `<div class="alert alert-ok">Revisión R1 correcta: sin faltantes ni asignaturas sin candidatos viables.</div>`;
+      }
+
+      const hrs = paq.asignaturas.reduce((acc, a) => acc + Number(a.horas_semanales || 0), 0);
+      $("kDoc").textContent = paq.docentes.length;
+      $("kAsig").textContent = paq.asignaturas.length;
+      $("kSal").textContent = paq.salones.length;
+      $("kHrs").textContent = hrs;
+      $("kRest").textContent = (paq.restricciones || []).length;
+      renderEntidades();
+
+      if (vistas) {
+        mostrarResultados(paq, vistas, null);
+      } else {
+        $("hdrEstado").textContent = "Sin generar";
+        $("hdrEstado").className = "pill pill-dark";
+        $("cardHorarios").style.display = "none";
+        $("solverKpis").style.display = "none";
+        $("solverStatus").innerHTML = "";
+        $("btnExpExcel").disabled = true;
+        $("btnExpPdf").disabled = true;
+      }
+    }
+
+    function fmtFranjas(franjas) {
+      const dMap = { 1: "L", 2: "M", 3: "X", 4: "J", 5: "V", 6: "S", 7: "D" };
+      return (franjas || []).map((f) => `${f.dias.map((d) => dMap[d] || d).join(",")} ${f.inicio}-${f.fin}`).join("; ");
+    }
+
+    function renderEntidades() {
+      const paq = state.paquete;
+      const box = $("tablaEntidades");
+      if (!paq) { box.innerHTML = ""; return; }
+      const tab = state.entTab;
+      if (tab === "asignaturas") {
+        box.innerHTML = `<table><thead><tr><th>ID</th><th>Nombre</th><th>Grupo</th><th>Horas/Sem</th><th>Docentes</th><th>Franjas</th></tr></thead><tbody>` +
+          paq.asignaturas.map((a) => `<tr><td><code>${esc(a.id)}</code></td><td>${esc(a.nombre)}</td><td>${esc(a.grupo || "—")}</td><td>${a.horas_semanales}</td><td>${esc((a.docentes || []).join(", ") || "Cualquiera")}</td><td>${esc(fmtFranjas(a.franjas))}</td></tr>`).join("") +
+          `</tbody></table>`;
+      } else if (tab === "docentes") {
+        box.innerHTML = `<table><thead><tr><th>ID</th><th>Nombre</th><th>Disponibilidad</th></tr></thead><tbody>` +
+          paq.docentes.map((d) => `<tr><td><code>${esc(d.id)}</code></td><td>${esc(d.nombre)}</td><td>${esc(fmtFranjas(d.franjas))}</td></tr>`).join("") +
+          `</tbody></table>`;
+      } else if (tab === "salones") {
+        box.innerHTML = `<table><thead><tr><th>ID</th><th>Nombre</th><th>Capacidad</th><th>Disponibilidad</th></tr></thead><tbody>` +
+          paq.salones.map((s) => `<tr><td><code>${esc(s.id)}</code></td><td>${esc(s.nombre)}</td><td>${s.capacidad}</td><td>${esc(fmtFranjas(s.franjas))}</td></tr>`).join("") +
+          `</tbody></table>`;
+      } else {
+        const rs = paq.restricciones || [];
+        if (!rs.length) {
+          box.innerHTML = `<p style="padding:12px; color:var(--muted); margin:0;">No hay restricciones adicionales aplicadas. Puedes extraerlas o traducirlas en la pestaña R5/R6.</p>`;
+        } else {
+          box.innerHTML = `<table><thead><tr><th>Tipo</th><th>Objetivo</th><th>Días</th><th>Horario</th></tr></thead><tbody>` +
+            rs.map((r) => {
+              const obj = r.docente ? `docente:${r.docente}` : r.salon ? `salon:${r.salon}` : `asignatura:${r.asignatura}`;
+              return `<tr><td><span class="pill ${r.tipo === "no_disponible" ? "pill-err" : "pill-ok"}">${esc(r.tipo)}</span></td><td><code>${esc(obj)}</code></td><td>${esc(r.dias.join(", "))}</td><td>${esc(r.inicio)}-${esc(r.fin)}</td></tr>`;
+            }).join("") +
+            `</tbody></table>`;
+        }
+      }
+    }
+
+    $("btnCargarInst").addEventListener("click", () => cargarInstancia($("selInstancia").value));
+
+    $("btnSubirExcel").addEventListener("click", async () => {
+      const inp = $("fileExcel");
+      if (!inp.files.length) { alert("Selecciona un archivo .xlsx primero."); return; }
+      const fd = new FormData();
+      fd.append("archivo", inp.files[0]);
+      const resp = await fetch("/api/importar-excel", { method: "POST", body: fd });
+      const data = await resp.json();
+      if (!resp.ok) {
+        $("datosAlertas").innerHTML = `<div class="alert alert-err">${esc(data.error)}</div>`;
+        return;
+      }
+      aplicarPaquete(data.paquete, data.faltantes || [], null);
+    });
+
+    async function resolverHorario() {
+      if (!state.paquete) return;
+      const btn = $("btnResolver");
+      btn.disabled = true;
+      btn.textContent = "Optimizando...";
+      try {
+        const resp = await fetch("/api/resolver", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            paquete: state.paquete,
+            metodo: $("selMetodo").value,
+            escenario: $("selEscenario").value,
+            limite_seg: Number($("inpLimite").value || 10),
+            reprogramar: $("chkReprogramar").checked,
+          }),
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+          $("solverStatus").innerHTML = `<div class="alert alert-err">${esc(data.error)}</div>`;
+          return;
+        }
+        state.paquete = data.paquete;
+        mostrarResultados(data.paquete, data.vistas, data.metricas, data.extra);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Generar y Validar";
+      }
+    }
+
+    function mostrarResultados(paq, vistas, metricas, extra = {}) {
+      state.vistas = vistas;
+      state.metricas = metricas;
+      const rep = vistas.reporte;
+      const hdr = $("hdrEstado");
+      hdr.textContent = rep.valido ? `Válido · Blanda ${rep.penalizacion_blanda}` : `Inválido · ${rep.violaciones_duras.length} viol.`;
+      hdr.className = `pill ${rep.valido ? "pill-ok" : "pill-err"}`;
+
+      $("btnExpExcel").disabled = false;
+      $("btnExpPdf").disabled = false;
+      $("cardHorarios").style.display = "block";
+      $("solverKpis").style.display = "grid";
+
+      $("mValido").textContent = rep.valido ? "VÁLIDO" : "INVÁLIDO";
+      $("mDuras").textContent = rep.violaciones_duras.length;
+      $("mBlanda").textContent = rep.penalizacion_blanda;
+      $("mHEst").textContent = metricas ? metricas.huecos_estudiantes : "-";
+      $("mHDoc").textContent = metricas ? metricas.huecos_docentes : "-";
+      $("mTiempo").textContent = metricas && metricas.tiempo_seg != null ? metricas.tiempo_seg.toFixed(3) : "-";
+
+      if (metricas && metricas.sesiones_movidas != null) {
+        $("kpiMovidas").style.display = "block";
+        $("mMovidas").textContent = `${metricas.sesiones_movidas} / ${metricas.total_sesiones}`;
+      } else {
+        $("kpiMovidas").style.display = "none";
+      }
+
+      let htmlStatus = "";
+      if (rep.valido) {
+        htmlStatus = `<div class="alert alert-ok">Horario validado sin violaciones duras (${vistas.detalle.length} sesiones programadas).</div>`;
+      } else {
+        htmlStatus = `<div class="alert alert-err"><strong>El validador detectó ${rep.violaciones_duras.length} violaciones duras:</strong><ul>${rep.violaciones_duras.slice(0, 15).map((v) => `<li>${esc(v)}</li>`).join("")}</ul></div>`;
+      }
+      if (extra.stats_ag) {
+        const s = extra.stats_ag;
+        htmlStatus += `<div class="alert alert-warn"><strong>Algoritmo Genético (${s.corridas_ejecutadas} corridas):</strong> ${s.corridas_validas} válidas · Media penalización blanda: ${s.media_penalizacion_blanda} · Mejor fitness: ${s.mejor_fitness}</div>`;
+      }
+      if (extra.historial_llm) {
+        htmlStatus += `<div class="alert alert-warn"><strong>LLM Directo (P1):</strong> ` +
+          extra.historial_llm.map((h) => `Ronda ${h.ronda} (${h.modo}): ${h.reporte.valido ? "Válido" : h.reporte.violaciones_duras.length + " violaciones"}`).join(" → ") + `</div>`;
+      }
+      $("solverStatus").innerHTML = htmlStatus;
+      renderVistaHorario(true);
+    }
+
+    function matrizAHtml(matriz) {
+      if (!matriz || !matriz.length) return "<p>Sin datos.</p>";
+      const [hdr, ...rows] = matriz;
+      const ths = hdr.map((c) => `<th>${esc(c)}</th>`).join("");
+      const trs = rows.map((row) => {
+        const tds = row.map((celda, idx) => {
+          if (idx === 0) return `<td class="hora-col">${esc(celda)}</td>`;
+          if (!celda || celda === "—") return `<td class="empty-cell">—</td>`;
+          const chips = String(celda).split(/\n(?=\[)/).map((part) => `<span class="slot-chip">${esc(part).replace(/\n/g, "<br>")}</span>`).join("");
+          return `<td>${chips}</td>`;
+        }).join("");
+        return `<tr>${tds}</tr>`;
+      }).join("");
+      return `<div class="table-wrap"><table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
+    }
+
+    function renderVistaHorario(resetSelect) {
+      if (!state.vistas) return;
+      const v = state.vistaTab;
+      const sel = $("selFiltroVista");
+      const cont = $("contenedorVista");
+      if (v === "sabana") {
+        sel.style.display = "none";
+        cont.innerHTML = matrizAHtml(state.vistas.sabana);
+        return;
+      }
+      const lista = state.vistas[v] || [];
+      sel.style.display = "inline-block";
+      if (resetSelect) {
+        sel.innerHTML = `<option value="__all__">Ver todos (${lista.length})</option>` +
+          lista.map(([tit], idx) => `<option value="${idx}">${esc(tit)}</option>`).join("");
+      }
+      const val = sel.value || "__all__";
+      const subset = val === "__all__" ? lista : [lista[Number(val)]];
+      cont.innerHTML = subset.map(([tit, mat]) => `<h3>${esc(tit)}</h3>${matrizAHtml(mat)}`).join("");
+    }
+
+    $("btnResolver").addEventListener("click", resolverHorario);
+
+    async function descargarArchivo(url, filename) {
+      if (!state.paquete) return;
+      const resp = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ paquete: state.paquete }),
+      });
+      if (!resp.ok) { alert("Error al exportar"); return; }
+      const blob = await resp.blob();
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+    $("btnExpExcel").addEventListener("click", () => descargarArchivo("/api/exportar/excel", "horario_itiid.xlsx"));
+    $("btnExpPdf").addEventListener("click", () => descargarArchivo("/api/exportar/pdf", "horario_itiid.pdf"));
+
+    // TAB 3: Comparar
+    $("btnComparar").addEventListener("click", async () => {
+      if (!state.paquete) return;
+      const btn = $("btnComparar");
+      btn.disabled = true;
+      btn.textContent = "Comparando métodos...";
+      $("cmpResultado").innerHTML = `<div class="alert alert-warn">Ejecutando CP-SAT, Algoritmo Genético (10 corridas) y Búsqueda Local + MRV sobre la misma instancia...</div>`;
+      try {
+        const resp = await fetch("/api/comparar", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            paquete: state.paquete,
+            escenario: $("cmpEscenario").value,
+            limite_seg: Number($("cmpLimite").value || 6),
+            incluir_llm: $("cmpIncluirLlm").checked,
+          }),
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+          $("cmpResultado").innerHTML = `<div class="alert alert-err">${esc(data.error)}</div>`;
+          return;
+        }
+        const filas = data.tabla_posiciones || [];
+        const maxPen = Math.max(1, ...filas.map((f) => (f.valido ? f.penalizacion_blanda : 0)));
+        const trs = filas.map((f, i) => {
+          const estado = f.valido ? `<span class="pill pill-ok">Válido</span>` : `<span class="pill pill-err">Inválido (${f.violaciones_duras})</span>`;
+          const pct = f.valido ? Math.round((f.penalizacion_blanda / maxPen) * 100) : 100;
+          const mov = f.sesiones_movidas != null ? `${f.sesiones_movidas} mov.` : "—";
+          return `<tr>
+            <td><strong>#${i + 1}</strong></td>
+            <td><strong>${esc(f.metodo)}</strong></td>
+            <td>${estado}</td>
+            <td>${f.violaciones_duras}</td>
+            <td><strong>${f.penalizacion_blanda}</strong><div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div></td>
+            <td>${f.huecos_estudiantes}</td>
+            <td>${f.huecos_docentes}</td>
+            <td>${mov}</td>
+            <td><code>${f.tiempo_seg != null ? f.tiempo_seg.toFixed(3) + "s" : "—"}</code></td>
+          </tr>`;
+        }).join("");
+        $("cmpResultado").innerHTML = `<div class="card"><h2>Tabla de Posiciones · Escenario ${esc(data.escenario)} (Límite ${data.limite_seg}s)</h2>
+          <div class="table-wrap"><table><thead><tr><th>Pos.</th><th>Método</th><th>Estado</th><th>Viol. Duras</th><th>Pen. Blanda</th><th>Huecos Est.</th><th>Huecos Doc.</th><th>Estabilidad (I4)</th><th>Tiempo</th></tr></thead><tbody>${trs}</tbody></table></div></div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Ejecutar Comparativa";
+      }
+    });
+
+    // TAB 4: R5 & R6
+    $("btnR5Extraer").addEventListener("click", async () => {
+      if (!state.paquete) return;
+      const btn = $("btnR5Extraer");
+      btn.disabled = true;
+      try {
+        const resp = await fetch("/api/r5/extraer", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            paquete: state.paquete,
+            texto: $("txtPref").value,
+            usar_ollama: $("chkOllama").checked,
+          }),
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+          $("r5Salida").innerHTML = `<div class="alert alert-err" style="margin-top:10px;">${esc(data.error)}</div>`;
+          return;
+        }
+        state.ultimaR5 = data.restricciones || [];
+        $("btnR5Aplicar").disabled = state.ultimaR5.length === 0;
+        $("r5Salida").innerHTML = `<pre class="codebox">${esc(JSON.stringify(data, null, 2))}</pre>`;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    $("btnR5Aplicar").addEventListener("click", () => {
+      if (!state.paquete || !state.ultimaR5.length) return;
+      state.paquete.restricciones = (state.paquete.restricciones || []).concat(state.ultimaR5);
+      $("kRest").textContent = state.paquete.restricciones.length;
+      renderEntidades();
+      $("r5Salida").innerHTML = `<div class="alert alert-ok" style="margin-top:10px;">Se agregaron ${state.ultimaR5.length} restricción(es) al paquete actual.</div>`;
+    });
+
+    $("btnR5EvalF1").addEventListener("click", async () => {
+      if (!state.paquete) return;
+      const btn = $("btnR5EvalF1");
+      btn.disabled = true;
+      btn.textContent = "Evaluando dataset R5...";
+      try {
+        const resp = await fetch("/api/r5/evaluar-f1", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ paquete: state.paquete }),
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+          $("r5Salida").innerHTML = `<div class="alert alert-err" style="margin-top:10px;">${esc(data.error)}</div>`;
+          return;
+        }
+        const m = data.metricas || {};
+        const filas = Object.entries(m).map(([tipo, vals]) =>
+          `<tr><td><code>${esc(tipo)}</code></td><td>${(vals.precision * 100).toFixed(1)}%</td><td>${(vals.recall * 100).toFixed(1)}%</td><td><strong>${(vals.f1 * 100).toFixed(1)}%</strong></td><td>TP=${vals.tp} FP=${vals.fp} FN=${vals.fn}</td></tr>`
+        ).join("");
+        $("r5Salida").innerHTML = `<h3 style="margin-top:12px;">Métricas R5 por Tipo de Restricción</h3>
+          <div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Precisión</th><th>Recall</th><th>F1</th><th>Conteos</th></tr></thead><tbody>${filas}</tbody></table></div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Medir F1 por Tipo (Dataset R5)";
+      }
+    });
+
+    $("btnR6Traducir").addEventListener("click", async () => {
+      if (!state.paquete) return;
+      const resp = await fetch("/api/r6/traducir", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          paquete: state.paquete,
+          pedido: $("inpPedido").value,
+          usar_llm: $("chkR6Llm").checked,
+        }),
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        $("r6Salida").innerHTML = `<div class="alert alert-err" style="margin-top:10px;">${esc(data.error)}</div>`;
+        return;
+      }
+      state.paquete.restricciones = (state.paquete.restricciones || []).concat(data.restricciones || []);
+      $("kRest").textContent = state.paquete.restricciones.length;
+      renderEntidades();
+      $("r6Salida").innerHTML = `<div class="alert alert-ok" style="margin-top:10px;">Restricción traducida y agregada. Ejecutando reprogramación CP-SAT...</div><pre class="codebox">${esc(JSON.stringify(data, null, 2))}</pre>`;
+      // Reprogramar automáticamente con CP-SAT
+      $("selMetodo").value = "cpsat";
+      $("chkReprogramar").checked = Array.isArray(state.paquete.asignaciones) && state.paquete.asignaciones.length > 0;
+      await resolverHorario();
+      if (state.metricas) {
+        const movTxt = state.metricas.sesiones_movidas != null ? ` · Sesiones movidas: ${state.metricas.sesiones_movidas}` : "";
+        $("r6Salida").innerHTML += `<div class="alert alert-ok" style="margin-top:8px;">Reprogramado con CP-SAT: ${state.metricas.valido ? "Válido" : "Inválido"} · Penalización blanda: ${state.metricas.penalizacion_blanda}${movTxt}</div>`;
+      }
+    });
+
+    $("btnR6Explicar").addEventListener("click", async () => {
+      if (!state.paquete) return;
+      const btn = $("btnR6Explicar");
+      btn.disabled = true;
+      try {
+        const resp = await fetch("/api/r6/explicar", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            paquete: state.paquete,
+            escenario: $("selEscenario").value,
+          }),
+        });
+        const data = await resp.json();
+        $("r6Salida").innerHTML = `<div class="card" style="margin-top:10px; background:var(--surface-alt);"><h3>Explicación R6</h3><p style="white-space:pre-wrap; margin:0;">${esc(data.explicacion || data.error)}</p></div>`;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    init();
+  </script>
+</body>
+</html>

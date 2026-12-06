@@ -1,0 +1,205 @@
+2026-12-06 14:22:13 - Initializing server 'playwright-python-server'
+2026-12-06 14:22:13 - Registering handler for ListToolsRequest
+2026-12-06 14:22:13 - Registering handler for CallToolRequest
+2026-12-06 14:22:13 - Registering handler for ListResourcesRequest
+2026-12-06 14:22:13 - Registering handler for ReadResourceRequest
+2026-12-06 14:22:13 - Registering handler for PromptListRequest
+2026-12-06 14:22:13 - Registering handler for GetPromptRequest
+2026-12-06 14:22:13 - Registering handler for ListResourceTemplatesRequest
+2026-12-06 14:22:13 - Starting MCP Playwright server
+2026-12-06 14:22:13 - Starting MCP Playwright server via package entry point
+2026-12-06 14:22:13 - Using selector: EpollSelector
+2026-12-06 14:22:13 - Failed to validate request: 31 validation errors for ClientRequest
+PingRequest.method
+  Input should be 'ping' [type=literal_error, input_value='server/discover', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/literal_error
+InitializeRequest.method
+  Input should be 'initialize' [type=literal_error, input_value='server/discover', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/literal_error
+InitializeRequest.params.protocolVersion
+  Field required [type=missing, input_value={'_meta': {'io.modelconte...protocol/events': {}}}}}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+InitializeRequest.params.capabilities
+  Field required [type=missing, input_value={'_meta': {'io.modelconte...protocol/events': {}}}}}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+InitializeRequest.params.clientInfo
+  Field required [type=missing, input_value={'_meta': {'io.modelconte...protocol/events': {}}}}}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+CompleteRequest.method
+  Input should be 'completion/complete' [type=literal_error, input_value='server/discover', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/literal_error
+CompleteRequest.params.ref
+  Field required [type=missing, input_value={'_meta': {'io.modelconte...protocol/events': {}}}}}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+CompleteRequest.params.argument
+  Field required [type=missing, input_value={'_meta': {'io.modelconte...protocol/events': {}}}}}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+SetLevelRequest.method
+  Input should be 'logging/setLevel' [type=literal_error, input_value='server/discover', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/literal_error
+SetLevelRequest.params.level
+  Field required [type=missing, input_value={'_meta': {'io.modelconte...protocol/events': {}}}}}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+GetPromptRequest.method
+  Input should be 'prompts/get' [type=literal_error, input_value='server/discover', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/literal_error
+GetPromptRequest.params.name
+  Field required [type=missing, input_value={'_meta': {'io.modelconte...protocol/events': {}}}}}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+ListPromptsRequest.method
+  Input should be 'prompts/list' [type=literal_error, input_value='server/discover', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/literal_error
+ListResourcesRequest.method
+  Input should be 'resources/list' [type=literal_error, input_value='server/discover', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/literal_error
+ListResourceTemplatesRequest.method
+  Input should be 'resources/templates/list' [type=literal_error, input_value='server/discover', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/literal_error
+ReadResourceRequest.method
+  Input should be 'resources/read' [type=literal_error, input_value='server/discover', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/literal_error
+ReadResourceRequest.params.uri
+  Field required [type=missing, input_value={'_meta': {'io.modelconte...protocol/events': {}}}}}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+SubscribeRequest.method
+  Input should be 'resources/subscribe' [type=literal_error, input_value='server/discover', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/literal_error
+SubscribeRequest.params.uri
+  Field required [type=missing, input_value={'_meta': {'io.modelconte...protocol/events': {}}}}}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+UnsubscribeRequest.method
+  Input should be 'resources/unsubscribe' [type=literal_error, input_value='server/discover', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/literal_error
+UnsubscribeRequest.params.uri
+  Field required [type=missing, input_value={'_meta': {'io.modelconte...protocol/events': {}}}}}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+CallToolRequest.method
+  Input should be 'tools/call' [type=literal_error, input_value='server/discover', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/literal_error
+CallToolRequest.params.name
+  Field required [type=missing, input_value={'_meta': {'io.modelconte...protocol/events': {}}}}}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+ListToolsRequest.method
+  Input should be 'tools/list' [type=literal_error, input_value='server/discover', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/literal_error
+GetTaskRequest.method
+  Input should be 'tasks/get' [type=literal_error, input_value='server/discover', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/literal_error
+GetTaskRequest.params.taskId
+  Field required [type=missing, input_value={'_meta': {'io.modelconte...protocol/events': {}}}}}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+GetTaskPayloadRequest.method
+  Input should be 'tasks/result' [type=literal_error, input_value='server/discover', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/literal_error
+GetTaskPayloadRequest.params.taskId
+  Field required [type=missing, input_value={'_meta': {'io.modelconte...protocol/events': {}}}}}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+ListTasksRequest.method
+  Input should be 'tasks/list' [type=literal_error, input_value='server/discover', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/literal_error
+CancelTaskRequest.method
+  Input should be 'tasks/cancel' [type=literal_error, input_value='server/discover', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/literal_error
+CancelTaskRequest.params.taskId
+  Field required [type=missing, input_value={'_meta': {'io.modelconte...protocol/events': {}}}}}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+2026-12-06 14:22:13 - Message that failed validation: method='server/discover' params={'_meta': {'io.modelcontextprotocol/protocolVersion': '2026-07-28', 'io.modelcontextprotocol/clientInfo': {'name': 'opencode', 'version': '2.4.5'}, 'io.modelcontextprotocol/clientCapabilities': {'elicitation': {'form': {}, 'url': {}}, 'roots': {}, 'extensions': {'io.modelcontextprotocol/events': {}}}}} jsonrpc='2.0' id='server-discover-probe-1'
+2026-12-06 14:22:13 - Received message: root=InitializedNotification(method='notifications/initialized', params=None, jsonrpc='2.0')
+2026-12-06 14:22:13 - Received message: <mcp.shared.session.RequestResponder object at 0x7f080778e710>
+2026-12-06 14:22:13 - Processing request of type ListToolsRequest
+2026-12-06 14:22:13 - Dispatching request of type ListToolsRequest
+2026-12-06 14:22:13 - Response sent
+2026-12-06 14:22:13 - Received message: <mcp.shared.session.RequestResponder object at 0x7f080778da90>
+2026-12-06 14:22:13 - Processing request of type ListPromptsRequest
+2026-12-06 14:22:13 - Dispatching request of type ListPromptsRequest
+2026-12-06 14:22:13 - Response sent
+2026-12-06 14:22:13 - Received message: <mcp.shared.session.RequestResponder object at 0x7f0807bd15b0>
+2026-12-06 14:22:13 - Processing request of type ListResourcesRequest
+2026-12-06 14:22:13 - Dispatching request of type ListResourcesRequest
+2026-12-06 14:22:13 - Listing resources
+2026-12-06 14:22:13 - Response sent
+2026-12-06 14:22:13 - Received message: <mcp.shared.session.RequestResponder object at 0x7f0807bd08a0>
+2026-12-06 14:22:13 - Processing request of type ListResourceTemplatesRequest
+2026-12-06 14:22:13 - Dispatching request of type ListResourceTemplatesRequest
+2026-12-06 14:22:13 - Listing templates
+2026-12-06 14:22:13 - Response sent
+2026-12-06 14:22:14 - Received message: <mcp.shared.session.RequestResponder object at 0x7f0807baa690>
+2026-12-06 14:22:14 - Processing request of type ListResourcesRequest
+2026-12-06 14:22:14 - Dispatching request of type ListResourcesRequest
+2026-12-06 14:22:14 - Listing resources
+2026-12-06 14:22:14 - Response sent
+2026-12-06 14:22:14 - Received message: <mcp.shared.session.RequestResponder object at 0x7f0807ba7130>
+2026-12-06 14:22:14 - Processing request of type ListResourceTemplatesRequest
+2026-12-06 14:22:14 - Dispatching request of type ListResourceTemplatesRequest
+2026-12-06 14:22:14 - Listing templates
+2026-12-06 14:22:14 - Response sent
+2026-12-06 14:22:14 - Received message: <mcp.shared.session.RequestResponder object at 0x7f0807ba6cf0>
+2026-12-06 14:22:14 - Processing request of type ListResourcesRequest
+2026-12-06 14:22:14 - Dispatching request of type ListResourcesRequest
+2026-12-06 14:22:14 - Listing resources
+2026-12-06 14:22:14 - Response sent
+2026-12-06 14:22:14 - Received message: <mcp.shared.session.RequestResponder object at 0x7f0807784650>
+2026-12-06 14:22:14 - Processing request of type ListResourceTemplatesRequest
+2026-12-06 14:22:14 - Dispatching request of type ListResourceTemplatesRequest
+2026-12-06 14:22:14 - Listing templates
+2026-12-06 14:22:14 - Response sent
+2026-12-06 14:22:15 - Received message: <mcp.shared.session.RequestResponder object at 0x7f0807785b50>
+2026-12-06 14:22:15 - Processing request of type ListResourcesRequest
+2026-12-06 14:22:15 - Dispatching request of type ListResourcesRequest
+2026-12-06 14:22:15 - Listing resources
+2026-12-06 14:22:15 - Response sent
+2026-12-06 14:22:15 - Received message: <mcp.shared.session.RequestResponder object at 0x7f08077a9e50>
+2026-12-06 14:22:15 - Processing request of type ListResourceTemplatesRequest
+2026-12-06 14:22:15 - Dispatching request of type ListResourceTemplatesRequest
+2026-12-06 14:22:15 - Listing templates
+2026-12-06 14:22:15 - Response sent
+2026-12-06 14:22:15 - Received message: <mcp.shared.session.RequestResponder object at 0x7f080778b7a0>
+2026-12-06 14:22:15 - Processing request of type ListResourcesRequest
+2026-12-06 14:22:15 - Dispatching request of type ListResourcesRequest
+2026-12-06 14:22:15 - Listing resources
+2026-12-06 14:22:15 - Response sent
+2026-12-06 14:22:15 - Received message: <mcp.shared.session.RequestResponder object at 0x7f08077de190>
+2026-12-06 14:22:15 - Processing request of type ListResourceTemplatesRequest
+2026-12-06 14:22:15 - Dispatching request of type ListResourceTemplatesRequest
+2026-12-06 14:22:15 - Listing templates
+2026-12-06 14:22:15 - Response sent
+2026-12-06 14:22:16 - Received message: <mcp.shared.session.RequestResponder object at 0x7f08077dd710>
+2026-12-06 14:22:16 - Processing request of type ListResourcesRequest
+2026-12-06 14:22:16 - Dispatching request of type ListResourcesRequest
+2026-12-06 14:22:16 - Listing resources
+2026-12-06 14:22:16 - Response sent
+2026-12-06 14:22:16 - Received message: <mcp.shared.session.RequestResponder object at 0x7f0807bd5f30>
+2026-12-06 14:22:16 - Processing request of type ListResourceTemplatesRequest
+2026-12-06 14:22:16 - Dispatching request of type ListResourceTemplatesRequest
+2026-12-06 14:22:16 - Listing templates
+2026-12-06 14:22:16 - Response sent
+2026-12-06 14:22:17 - Received message: <mcp.shared.session.RequestResponder object at 0x7f0807c73410>
+2026-12-06 14:22:17 - Processing request of type ListResourcesRequest
+2026-12-06 14:22:17 - Dispatching request of type ListResourcesRequest
+2026-12-06 14:22:17 - Listing resources
+2026-12-06 14:22:17 - Response sent
+2026-12-06 14:22:17 - Received message: <mcp.shared.session.RequestResponder object at 0x7f0807c725d0>
+2026-12-06 14:22:17 - Processing request of type ListResourceTemplatesRequest
+2026-12-06 14:22:17 - Dispatching request of type ListResourceTemplatesRequest
+2026-12-06 14:22:17 - Listing templates
+2026-12-06 14:22:17 - Response sent
+2026-12-06 14:22:17 - Received message: <mcp.shared.session.RequestResponder object at 0x7f08077d7ee0>
+2026-12-06 14:22:17 - Processing request of type ListResourcesRequest
+2026-12-06 14:22:17 - Dispatching request of type ListResourcesRequest
+2026-12-06 14:22:17 - Listing resources
+2026-12-06 14:22:17 - Response sent
+2026-12-06 14:22:17 - Received message: <mcp.shared.session.RequestResponder object at 0x7f08077d7d80>
+2026-12-06 14:22:17 - Processing request of type ListResourceTemplatesRequest
+2026-12-06 14:22:17 - Dispatching request of type ListResourceTemplatesRequest
+2026-12-06 14:22:17 - Listing templates
+2026-12-06 14:22:17 - Response sent
+2026-12-06 14:46:45 - Received message: <mcp.shared.session.RequestResponder object at 0x7f08077c8550>
+2026-12-06 14:46:45 - Processing request of type ListResourcesRequest
+2026-12-06 14:46:45 - Dispatching request of type ListResourcesRequest
+2026-12-06 14:46:45 - Listing resources
+2026-12-06 14:46:45 - Response sent
+2026-12-06 14:46:45 - Received message: <mcp.shared.session.RequestResponder object at 0x7f08077c8cd0>
+2026-12-06 14:46:45 - Processing request of type ListResourceTemplatesRequest
+2026-12-06 14:46:45 - Dispatching request of type ListResourceTemplatesRequest
+2026-12-06 14:46:45 - Listing templates
+2026-12-06 14:46:45 - Response sent

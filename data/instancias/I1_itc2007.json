@@ -1,0 +1,363 @@
+{
+  "version": "1.0",
+  "id": "I1",
+  "nombre": "ITC-2007 Adaptada (Benchmark Base)",
+  "descripcion": "Instancia tipo curriculum-based timetabling (6 docentes, 8 cursos, 4 aulas).",
+  "docentes": [
+    {
+      "id": "P01",
+      "nombre": "Profesor 01 (ITC)",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "08:00",
+          "fin": "14:00"
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "nombre": "Profesor 02 (ITC)",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "09:00",
+          "fin": "16:00"
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "nombre": "Profesor 03 (ITC)",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "inicio": "08:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "nombre": "Profesor 04 (ITC)",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "10:00",
+          "fin": "17:00"
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "nombre": "Profesor 05 (ITC)",
+      "franjas": [
+        {
+          "dias": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "08:00",
+          "fin": "15:00"
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "nombre": "Profesor 06 (ITC)",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "08:00",
+          "fin": "16:00"
+        }
+      ]
+    }
+  ],
+  "asignaturas": [
+    {
+      "id": "C01",
+      "nombre": "Algoritmos",
+      "horas_semanales": 4,
+      "docentes": [
+        "P01"
+      ],
+      "grupo": "G1",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "08:00",
+          "fin": "16:00"
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "nombre": "Estructuras Discretas",
+      "horas_semanales": 3,
+      "docentes": [
+        "P02"
+      ],
+      "grupo": "G1",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "08:00",
+          "fin": "16:00"
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "nombre": "Arquitectura de Computadoras",
+      "horas_semanales": 3,
+      "docentes": [
+        "P03"
+      ],
+      "grupo": "G1",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "08:00",
+          "fin": "16:00"
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "nombre": "Bases de Datos",
+      "horas_semanales": 4,
+      "docentes": [
+        "P04"
+      ],
+      "grupo": "G2",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "08:00",
+          "fin": "17:00"
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "nombre": "Sistemas Operativos",
+      "horas_semanales": 3,
+      "docentes": [
+        "P05"
+      ],
+      "grupo": "G2",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "08:00",
+          "fin": "17:00"
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "nombre": "Redes de Datos",
+      "horas_semanales": 3,
+      "docentes": [
+        "P01",
+        "P06"
+      ],
+      "grupo": "G2",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "08:00",
+          "fin": "17:00"
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "nombre": "Compiladores",
+      "horas_semanales": 3,
+      "docentes": [
+        "P06"
+      ],
+      "grupo": "G3",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "08:00",
+          "fin": "17:00"
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "nombre": "Inteligencia Artificial",
+      "horas_semanales": 3,
+      "docentes": [
+        "P02",
+        "P04"
+      ],
+      "grupo": "G3",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "08:00",
+          "fin": "17:00"
+        }
+      ]
+    }
+  ],
+  "salones": [
+    {
+      "id": "R01",
+      "nombre": "Aula Magna 1",
+      "capacidad": 40,
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "08:00",
+          "fin": "18:00"
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "nombre": "Aula 2",
+      "capacidad": 35,
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "08:00",
+          "fin": "18:00"
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "nombre": "Lab. Sistemas",
+      "capacidad": 30,
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "08:00",
+          "fin": "18:00"
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "nombre": "Lab. Redes",
+      "capacidad": 30,
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "08:00",
+          "fin": "18:00"
+        }
+      ]
+    }
+  ],
+  "asignaciones": []
+}
