@@ -264,7 +264,7 @@ def procesar(ruta_excel: str | Path, ruta_json: str | Path | None = None) -> dic
     Si el libro es el de planeación ITI (Matriz + DisponibilidadProfeores) se
     traduce con `r1_planeacion`; si no, se usa la plantilla del Kit Común.
     """
-    from r1_planeacion import convertir, es_planeacion
+    from r1_planeacion import convertir_libro, es_planeacion
 
     # header=None: el libro de planeación no usa una fila de encabezado fija.
     libro = pd.read_excel(ruta_excel, sheet_name=None, header=None)
@@ -272,7 +272,7 @@ def procesar(ruta_excel: str | Path, ruta_json: str | Path | None = None) -> dic
         paquete = {
             "version": SCHEMA_VERSION,
             "generado_en": datetime.now().isoformat(timespec="seconds"),
-            **convertir(libro),
+            **convertir_libro(ruta_excel),
             "asignaciones": [],
         }
         if ruta_json:
@@ -302,7 +302,13 @@ _NOMBRE_DIA = {
 }
 
 
-def _construir_matriz(asignaciones: list[dict], dias: list[int], horas: list[str], fmt) -> list[list[str]]:
+def _construir_matriz(
+    asignaciones: list[dict],
+    dias: list[int],
+    horas: list[str],
+    fmt,
+    bloques_reales: dict[str, str] | None = None,
+) -> list[list[str]]:
     """Construye tabla [encabezado, fila_hora_1, ...] para una vista."""
     celdas: dict[tuple[int, str], list[str]] = {}
     for a in asignaciones:
@@ -310,7 +316,8 @@ def _construir_matriz(asignaciones: list[dict], dias: list[int], horas: list[str
     encabezado = ["Hora"] + [_NOMBRE_DIA.get(d, f"Día {d}") for d in dias]
     filas = [encabezado]
     for h in horas:
-        fila = [h] + ["\n".join(celdas.get((d, h), [])) or "—" for d in dias]
+        etiqueta = f"{h}\n({bloques_reales[h]})" if bloques_reales and h in bloques_reales else h
+        fila = [etiqueta] + ["\n".join(celdas.get((d, h), [])) or "—" for d in dias]
         filas.append(fila)
     return filas
 
@@ -320,6 +327,7 @@ def _preparar_vistas(paquete: dict) -> dict:
     from validador import validar as validar_horario
 
     reporte = validar_horario(paquete)
+    bloques_reales = paquete.get("bloques_reales") or None
     docs = {d["id"]: d for d in paquete.get("docentes", [])}
     asigs = {a["id"]: a for a in paquete.get("asignaturas", [])}
     salones = {s["id"]: s for s in paquete.get("salones", [])}
@@ -360,13 +368,13 @@ def _preparar_vistas(paquete: dict) -> dict:
         dnom = docs.get(did, {}).get("nombre") or did
         return f"{anom} ({_grupo_de(aid)})\nDoc: {dnom}"
 
-    sabana = _construir_matriz(asigs_list, dias, horas, _fmt_sabana)
+    sabana = _construir_matriz(asigs_list, dias, horas, _fmt_sabana, bloques_reales)
 
     por_docente = []
     for did in sorted(docs):
         sub = [c for c in asigs_list if c.get("docente") == did]
         titulo = f"{did} — {docs[did].get('nombre', '')}".strip(" —")
-        por_docente.append((titulo, _construir_matriz(sub, dias, horas, _fmt_doc)))
+        por_docente.append((titulo, _construir_matriz(sub, dias, horas, _fmt_doc, bloques_reales)))
 
     grupos_unicos: dict[str, list[str]] = {}
     for aid in sorted(asigs):
@@ -376,13 +384,13 @@ def _preparar_vistas(paquete: dict) -> dict:
         aids = set(grupos_unicos[gid])
         sub = [c for c in asigs_list if c.get("asignatura") in aids]
         titulo = f"Grupo {gid} ({', '.join(sorted(aids))})" if gid != next(iter(aids)) or len(aids) > 1 else f"{gid} — {asigs[gid].get('nombre', '')}".strip(" —")
-        por_grupo.append((titulo, _construir_matriz(sub, dias, horas, _fmt_grupo)))
+        por_grupo.append((titulo, _construir_matriz(sub, dias, horas, _fmt_grupo, bloques_reales)))
 
     por_aula = []
     for sid in sorted(salones):
         sub = [c for c in asigs_list if c.get("salon") == sid]
         titulo = f"{sid} — {salones[sid].get('nombre', '')} (cap. {salones[sid].get('capacidad', '?')})"
-        por_aula.append((titulo, _construir_matriz(sub, dias, horas, _fmt_aula)))
+        por_aula.append((titulo, _construir_matriz(sub, dias, horas, _fmt_aula, bloques_reales)))
 
     detalle = [
         [

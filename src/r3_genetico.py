@@ -82,20 +82,19 @@ def _nuevo_constructivo(
     cohortes: dict[str, str],
     rng: random.Random,
 ) -> tuple:
-    """Inicialización semi-greedy: evita choques duros cuando es posible."""
-    orden = list(range(len(vars_)))
-    rng.shuffle(orden)
+    """Inicialización semi-greedy ordenada por MRV: evita choques duros cuando es posible."""
+    orden = sorted(range(len(vars_)), key=lambda i: (len(dominio[vars_[i][0]]), rng.random()))
     g = [0] * len(vars_)
     ocup: set = set()
     for idx in orden:
         aid = vars_[idx][0]
         cands = dominio[aid]
-        muestra = list(range(len(cands))) if len(cands) <= 30 else rng.sample(range(len(cands)), 30)
+        muestra = list(range(len(cands))) if len(cands) <= 40 else rng.sample(range(len(cands)), 40)
         libres = [gi for gi in muestra if not any(ck in ocup for ck in _claves_ext(cands[gi], cohortes))]
         elegido = rng.choice(libres) if libres else rng.choice(muestra)
         g[idx] = elegido
         ocup.update(_claves_ext(cands[elegido], cohortes))
-    return tuple(g)
+    return _reparar_cromosoma(tuple(g), vars_, dominio, cohortes, rng, max_pasos=20)
 
 
 def optimizar_con_estadisticas(
@@ -152,14 +151,19 @@ def optimizar_con_estadisticas(
     resultados_corridas: list[dict] = []
 
     for c_idx in range(corridas):
-        if deadline is not None and c_idx > 0 and time.perf_counter() >= deadline:
-            break
         tc = time.perf_counter()
+        if deadline is not None and c_idx > 0 and tc >= deadline:
+            break
+        deadline_c = (
+            min(deadline, tc + max(0.05, (deadline - tc) / max(1, corridas - c_idx)))
+            if deadline is not None
+            else None
+        )
         pob = [nuevo(i) for i in range(poblacion)]
         mejor_c = max(pob, key=fit)
         mejor_fc = fit(mejor_c)
         for _ in range(generaciones):
-            if deadline is not None and time.perf_counter() >= deadline:
+            if deadline_c is not None and time.perf_counter() >= deadline_c:
                 break
             pob.sort(key=fit, reverse=True)  # fitness negativa: mayor = mejor
             if fit(pob[0]) > mejor_fc:
@@ -178,12 +182,14 @@ def optimizar_con_estadisticas(
                     g[i] = rng.randrange(len(dominio[vars_[i][0]]))
                     h = tuple(g)
                 if rng.random() < p_reparacion:
-                    h = _reparar_cromosoma(h, vars_, dominio, cohortes, rng, max_pasos=5)
+                    h = _reparar_cromosoma(h, vars_, dominio, cohortes, rng, max_pasos=8)
                 hijos.append(h)
             pob = hijos
         pob.sort(key=fit, reverse=True)
         if fit(pob[0]) > mejor_fc:
             mejor_c, mejor_fc = pob[0], fit(pob[0])
+        mejor_c = _reparar_cromosoma(mejor_c, vars_, dominio, cohortes, rng, max_pasos=25)
+        mejor_fc = fit(mejor_c)
         rep_c = validar({**paquete, "asignaciones": _a_asignaciones(mejor_c, vars_, dominio)}, pesos)
         resultados_corridas.append(
             {

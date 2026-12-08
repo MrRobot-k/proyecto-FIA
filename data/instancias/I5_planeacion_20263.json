@@ -1,9 +1,22 @@
 {
   "version": "1.0",
-  "generado_en": "2026-12-03T13:03:37",
+  "generado_en": "2026-12-08T12:21:30",
   "id": "I5",
-  "nombre": "Planeación ITI Aula 2026-3",
-  "descripcion": "Generada desde el libro de planeación: 9 grupos, 63 materias con docente, 23 docentes.",
+  "nombre": "Planeación ITIID 2026-3 (20263 PlaneaciónITIAula.xlsx)",
+  "descripcion": "Datos reales de coordinación: 10 grupos, 68 asignaturas (299 h/sem), 25 docentes y 299 sesiones de referencia en hoja Horario.",
+  "bloques_reales": {
+    "07:00": "07:00-07:55",
+    "08:00": "07:55-08:50",
+    "09:00": "08:50-09:45",
+    "10:00": "09:45-10:40",
+    "11:00": "11:10-12:05",
+    "12:00": "12:05-13:00",
+    "13:00": "13:00-13:55",
+    "14:00": "14:00-14:55",
+    "15:00": "14:55-15:50",
+    "16:00": "15:50-16:45",
+    "17:00": "16:45-17:40"
+  },
   "docentes": [
     {
       "id": "ALBERTO",
@@ -17,7 +30,7 @@
             4,
             5
           ],
-          "inicio": "08:00",
+          "inicio": "09:00",
           "fin": "14:00"
         }
       ]
@@ -31,10 +44,33 @@
             1,
             2,
             3,
-            4,
-            5
+            4
+          ],
+          "inicio": "08:00",
+          "fin": "09:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4
           ],
           "inicio": "11:00",
+          "fin": "14:00"
+        },
+        {
+          "dias": [
+            5
+          ],
+          "inicio": "08:00",
+          "fin": "12:00"
+        },
+        {
+          "dias": [
+            5
+          ],
+          "inicio": "13:00",
           "fin": "14:00"
         }
       ]
@@ -53,6 +89,23 @@
           ],
           "inicio": "08:00",
           "fin": "16:00"
+        }
+      ]
+    },
+    {
+      "id": "BADILLO",
+      "nombre": "Badillo",
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "13:00",
+          "fin": "18:00"
         }
       ]
     },
@@ -85,7 +138,7 @@
             4,
             5
           ],
-          "inicio": "09:00",
+          "inicio": "10:00",
           "fin": "15:00"
         }
       ]
@@ -103,7 +156,7 @@
             5
           ],
           "inicio": "08:00",
-          "fin": "16:00"
+          "fin": "18:00"
         }
       ]
     },
@@ -114,12 +167,24 @@
         {
           "dias": [
             1,
-            2,
-            3,
+            2
+          ],
+          "inicio": "12:00",
+          "fin": "18:00"
+        },
+        {
+          "dias": [
+            3
+          ],
+          "inicio": "13:00",
+          "fin": "18:00"
+        },
+        {
+          "dias": [
             4,
             5
           ],
-          "inicio": "07:00",
+          "inicio": "14:00",
           "fin": "18:00"
         }
       ]
@@ -136,8 +201,8 @@
             4,
             5
           ],
-          "inicio": "07:00",
-          "fin": "18:00"
+          "inicio": "08:00",
+          "fin": "16:00"
         }
       ]
     },
@@ -187,7 +252,7 @@
             4,
             5
           ],
-          "inicio": "09:00",
+          "inicio": "10:00",
           "fin": "18:00"
         }
       ]
@@ -198,7 +263,23 @@
       "franjas": [
         {
           "dias": [
+            1
+          ],
+          "inicio": "13:00",
+          "fin": "17:00"
+        },
+        {
+          "dias": [
             1,
+            2,
+            3,
+            4
+          ],
+          "inicio": "07:00",
+          "fin": "08:00"
+        },
+        {
+          "dias": [
             2,
             3,
             4,
@@ -206,6 +287,13 @@
           ],
           "inicio": "14:00",
           "fin": "17:00"
+        },
+        {
+          "dias": [
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "09:00"
         }
       ]
     },
@@ -269,11 +357,20 @@
             1,
             2,
             3,
-            4,
-            5
+            4
           ],
           "inicio": "07:00",
-          "fin": "18:00"
+          "fin": "08:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "inicio": "10:00",
+          "fin": "11:00"
         }
       ]
     },
@@ -283,14 +380,43 @@
       "franjas": [
         {
           "dias": [
+            1
+          ],
+          "inicio": "11:00",
+          "fin": "12:00"
+        },
+        {
+          "dias": [
+            1
+          ],
+          "inicio": "13:00",
+          "fin": "16:00"
+        },
+        {
+          "dias": [
             1,
             2,
             3,
-            4,
+            4
+          ],
+          "inicio": "09:00",
+          "fin": "10:00"
+        },
+        {
+          "dias": [
+            2,
+            3,
+            4
+          ],
+          "inicio": "11:00",
+          "fin": "16:00"
+        },
+        {
+          "dias": [
             5
           ],
           "inicio": "09:00",
-          "fin": "17:00"
+          "fin": "16:00"
         }
       ]
     },
@@ -308,6 +434,17 @@
           ],
           "inicio": "07:00",
           "fin": "09:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "17:00",
+          "fin": "18:00"
         }
       ]
     },
@@ -319,11 +456,32 @@
           "dias": [
             1,
             2,
-            3,
+            3
+          ],
+          "inicio": "14:00",
+          "fin": "16:00"
+        },
+        {
+          "dias": [
+            1,
+            3
+          ],
+          "inicio": "08:00",
+          "fin": "12:00"
+        },
+        {
+          "dias": [
+            2
+          ],
+          "inicio": "08:00",
+          "fin": "13:00"
+        },
+        {
+          "dias": [
             4,
             5
           ],
-          "inicio": "07:00",
+          "inicio": "08:00",
           "fin": "16:00"
         }
       ]
@@ -352,12 +510,68 @@
         {
           "dias": [
             1,
+            3
+          ],
+          "inicio": "09:00",
+          "fin": "13:00"
+        },
+        {
+          "dias": [
+            2
+          ],
+          "inicio": "09:00",
+          "fin": "12:00"
+        },
+        {
+          "dias": [
+            2
+          ],
+          "inicio": "14:00",
+          "fin": "15:00"
+        },
+        {
+          "dias": [
+            4
+          ],
+          "inicio": "09:00",
+          "fin": "11:00"
+        },
+        {
+          "dias": [
+            4
+          ],
+          "inicio": "12:00",
+          "fin": "13:00"
+        },
+        {
+          "dias": [
+            5
+          ],
+          "inicio": "09:00",
+          "fin": "10:00"
+        },
+        {
+          "dias": [
+            5
+          ],
+          "inicio": "11:00",
+          "fin": "12:00"
+        }
+      ]
+    },
+    {
+      "id": "RAMIRO-MARTINEZ-JARAMILLO",
+      "nombre": "Mtro. Ramiro",
+      "franjas": [
+        {
+          "dias": [
+            1,
             2,
             3,
             4,
             5
           ],
-          "inicio": "07:00",
+          "inicio": "13:00",
           "fin": "18:00"
         }
       ]
@@ -368,7 +582,13 @@
       "franjas": [
         {
           "dias": [
-            1,
+            1
+          ],
+          "inicio": "07:00",
+          "fin": "10:00"
+        },
+        {
+          "dias": [
             2,
             3,
             4,
@@ -388,7 +608,13 @@
             1,
             2,
             3,
-            4,
+            4
+          ],
+          "inicio": "09:00",
+          "fin": "15:00"
+        },
+        {
+          "dias": [
             5
           ],
           "inicio": "07:00",
@@ -399,15 +625,40 @@
   ],
   "asignaturas": [
     {
-      "id": "ITIID-1-1-01",
-      "nombre": "DESARROLLO HUMANO Y VALORES",
+      "id": "INMERSION-01",
+      "nombre": "ALGORITMOS Y PROGRAMACIÓN",
+      "horas_semanales": 5,
+      "docentes": [
+        "JORGE"
+      ],
+      "grupo": "Inmersión",
+      "salones": [
+        "A-INMERSION"
+      ],
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "14:00",
+          "fin": "18:00"
+        }
+      ]
+    },
+    {
+      "id": "INMERSION-02",
+      "nombre": "HABILIDADES PARA APRENDER",
       "horas_semanales": 4,
       "docentes": [
-        "ALEJANDRO"
+        "ERNESTO"
       ],
-      "grupo": "ITIID 1-1",
+      "grupo": "Inmersión",
       "salones": [
-        "A-ITIID-1-1"
+        "A-INMERSION"
       ],
       "franjas": [
         {
@@ -418,21 +669,21 @@
             4,
             5
           ],
-          "inicio": "07:00",
+          "inicio": "14:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-1-1-02",
-      "nombre": "FUNDAMENTOS MATEMÁTICOS",
-      "horas_semanales": 7,
+      "id": "INMERSION-03",
+      "nombre": "TRIGONOMETRÍA Y GEOMETRÍA ANALÍTICA",
+      "horas_semanales": 5,
       "docentes": [
-        "CHRISTAN"
+        "BADILLO"
       ],
-      "grupo": "ITIID 1-1",
+      "grupo": "Inmersión",
       "salones": [
-        "A-ITIID-1-1"
+        "A-INMERSION"
       ],
       "franjas": [
         {
@@ -443,21 +694,21 @@
             4,
             5
           ],
-          "inicio": "07:00",
+          "inicio": "14:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-1-1-03",
-      "nombre": "FUNDAMENTOS DE REDES",
-      "horas_semanales": 4,
+      "id": "INMERSION-04",
+      "nombre": "ARITMÉTICA Y ÁLGEBRA",
+      "horas_semanales": 5,
       "docentes": [
-        "HIRAM"
+        "RAMIRO-MARTINEZ-JARAMILLO"
       ],
-      "grupo": "ITIID 1-1",
+      "grupo": "Inmersión",
       "salones": [
-        "A-ITIID-1-1"
+        "A-INMERSION"
       ],
       "franjas": [
         {
@@ -468,21 +719,21 @@
             4,
             5
           ],
-          "inicio": "07:00",
+          "inicio": "14:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-1-1-04",
-      "nombre": "FÍSICA",
-      "horas_semanales": 6,
+      "id": "INMERSION-05",
+      "nombre": "TUTORIA",
+      "horas_semanales": 1,
       "docentes": [
-        "MASCORRO"
+        "JORGE"
       ],
-      "grupo": "ITIID 1-1",
+      "grupo": "Inmersión",
       "salones": [
-        "A-ITIID-1-1"
+        "A-INMERSION"
       ],
       "franjas": [
         {
@@ -493,42 +744,17 @@
             4,
             5
           ],
-          "inicio": "07:00",
-          "fin": "18:00"
-        }
-      ]
-    },
-    {
-      "id": "ITIID-1-1-05",
-      "nombre": "FUNDAMENTOS DE PROGRAMACIÓN",
-      "horas_semanales": 4,
-      "docentes": [
-        "LIDIA"
-      ],
-      "grupo": "ITIID 1-1",
-      "salones": [
-        "A-ITIID-1-1"
-      ],
-      "franjas": [
-        {
-          "dias": [
-            1,
-            2,
-            3,
-            4,
-            5
-          ],
-          "inicio": "07:00",
+          "inicio": "14:00",
           "fin": "18:00"
         }
       ]
     },
     {
       "id": "ITIID-1-1-06",
-      "nombre": "COMUNICACIÓN Y HABILIDADES DIGITALES",
-      "horas_semanales": 5,
+      "nombre": "DESARROLLO HUMANO Y VALORES",
+      "horas_semanales": 4,
       "docentes": [
-        "ERNESTO"
+        "ALEJANDRO"
       ],
       "grupo": "ITIID 1-1",
       "salones": [
@@ -550,6 +776,131 @@
     },
     {
       "id": "ITIID-1-1-07",
+      "nombre": "FUNDAMENTOS MATEMÁTICOS",
+      "horas_semanales": 7,
+      "docentes": [
+        "CHRISTAN"
+      ],
+      "grupo": "ITIID 1-1",
+      "salones": [
+        "A-ITIID-1-1"
+      ],
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "18:00"
+        }
+      ]
+    },
+    {
+      "id": "ITIID-1-1-08",
+      "nombre": "FUNDAMENTOS DE REDES",
+      "horas_semanales": 4,
+      "docentes": [
+        "HIRAM"
+      ],
+      "grupo": "ITIID 1-1",
+      "salones": [
+        "A-ITIID-1-1"
+      ],
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "18:00"
+        }
+      ]
+    },
+    {
+      "id": "ITIID-1-1-09",
+      "nombre": "FÍSICA",
+      "horas_semanales": 6,
+      "docentes": [
+        "MASCORRO"
+      ],
+      "grupo": "ITIID 1-1",
+      "salones": [
+        "A-ITIID-1-1"
+      ],
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "18:00"
+        }
+      ]
+    },
+    {
+      "id": "ITIID-1-1-10",
+      "nombre": "FUNDAMENTOS DE PROGRAMACIÓN",
+      "horas_semanales": 4,
+      "docentes": [
+        "LIDIA"
+      ],
+      "grupo": "ITIID 1-1",
+      "salones": [
+        "A-ITIID-1-1"
+      ],
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "18:00"
+        }
+      ]
+    },
+    {
+      "id": "ITIID-1-1-11",
+      "nombre": "COMUNICACIÓN Y HABILIDADES DIGITALES",
+      "horas_semanales": 5,
+      "docentes": [
+        "ERNESTO"
+      ],
+      "grupo": "ITIID 1-1",
+      "salones": [
+        "A-ITIID-1-1"
+      ],
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "18:00"
+        }
+      ]
+    },
+    {
+      "id": "ITIID-1-1-12",
       "nombre": "TUTORIA",
       "horas_semanales": 1,
       "docentes": [
@@ -574,11 +925,11 @@
       ]
     },
     {
-      "id": "ITIID-1-2-08",
+      "id": "ITIID-1-2-13",
       "nombre": "DESARROLLO HUMANO Y VALORES",
       "horas_semanales": 4,
       "docentes": [
-        "GERARDO"
+        "PENDIENTE"
       ],
       "grupo": "ITIID 1-2",
       "salones": [
@@ -594,12 +945,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "08:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "09:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-1-2-09",
+      "id": "ITIID-1-2-14",
       "nombre": "FUNDAMENTOS MATEMÁTICOS",
       "horas_semanales": 7,
       "docentes": [
@@ -619,12 +981,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "08:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "09:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-1-2-10",
+      "id": "ITIID-1-2-15",
       "nombre": "FUNDAMENTOS DE REDES",
       "horas_semanales": 4,
       "docentes": [
@@ -644,12 +1017,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "08:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "09:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-1-2-11",
+      "id": "ITIID-1-2-16",
       "nombre": "FÍSICA",
       "horas_semanales": 6,
       "docentes": [
@@ -669,12 +1053,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "08:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "09:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-1-2-12",
+      "id": "ITIID-1-2-17",
       "nombre": "FUNDAMENTOS DE PROGRAMACIÓN",
       "horas_semanales": 4,
       "docentes": [
@@ -694,12 +1089,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "08:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "09:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-1-2-13",
+      "id": "ITIID-1-2-18",
       "nombre": "COMUNICACIÓN Y HABILIDADES DIGITALES",
       "horas_semanales": 5,
       "docentes": [
@@ -719,12 +1125,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "08:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "09:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-1-2-14",
+      "id": "ITIID-1-2-19",
       "nombre": "TUTORIA",
       "horas_semanales": 1,
       "docentes": [
@@ -744,12 +1161,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "08:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "09:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-1-3-15",
+      "id": "ITIID-1-3-20",
       "nombre": "DESARROLLO HUMANO Y VALORES",
       "horas_semanales": 4,
       "docentes": [
@@ -769,12 +1197,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "08:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "09:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-1-3-16",
+      "id": "ITIID-1-3-21",
       "nombre": "FUNDAMENTOS MATEMÁTICOS",
       "horas_semanales": 7,
       "docentes": [
@@ -794,12 +1233,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "08:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "09:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-1-3-17",
+      "id": "ITIID-1-3-22",
       "nombre": "FUNDAMENTOS DE REDES",
       "horas_semanales": 4,
       "docentes": [
@@ -819,12 +1269,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "08:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "09:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-1-3-18",
+      "id": "ITIID-1-3-23",
       "nombre": "FÍSICA",
       "horas_semanales": 6,
       "docentes": [
@@ -844,12 +1305,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "08:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "09:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-1-3-19",
+      "id": "ITIID-1-3-24",
       "nombre": "FUNDAMENTOS DE PROGRAMACIÓN",
       "horas_semanales": 4,
       "docentes": [
@@ -869,12 +1341,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "08:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "09:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-1-3-20",
+      "id": "ITIID-1-3-25",
       "nombre": "COMUNICACIÓN Y HABILIDADES DIGITALES",
       "horas_semanales": 5,
       "docentes": [
@@ -894,12 +1377,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "08:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "09:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-1-3-21",
+      "id": "ITIID-1-3-26",
       "nombre": "TUTORIA",
       "horas_semanales": 1,
       "docentes": [
@@ -919,16 +1413,27 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "08:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "09:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-3-1-22",
+      "id": "ITIID-3-1-27",
       "nombre": "DESARROLLO DELPENSAMIENTO Y TOMA DE DECISIONES",
       "horas_semanales": 4,
       "docentes": [
-        "PENDIENTE"
+        "GERARDO"
       ],
       "grupo": "ITIID 3-1",
       "salones": [
@@ -944,12 +1449,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "16:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "17:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-3-1-23",
+      "id": "ITIID-3-1-28",
       "nombre": "CÁLCULO INTEGRAL",
       "horas_semanales": 4,
       "docentes": [
@@ -969,12 +1485,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "16:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "17:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-3-1-24",
+      "id": "ITIID-3-1-29",
       "nombre": "TÓPICOS DE CALIDAD PARA EL DISEÑO DE SOFTWARE",
       "horas_semanales": 6,
       "docentes": [
@@ -994,12 +1521,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "16:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "17:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-3-1-25",
+      "id": "ITIID-3-1-30",
       "nombre": "BASES DE DATOS",
       "horas_semanales": 5,
       "docentes": [
@@ -1019,12 +1557,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "16:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "17:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-3-1-26",
+      "id": "ITIID-3-1-31",
       "nombre": "PROGRAMACIÓN ORIENTADA A OBJETOS",
       "horas_semanales": 7,
       "docentes": [
@@ -1044,12 +1593,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "16:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "17:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-3-1-27",
+      "id": "ITIID-3-1-32",
       "nombre": "PROYECTO INTEGRADOR I",
       "horas_semanales": 4,
       "docentes": [
@@ -1069,12 +1629,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "16:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "17:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-3-1-28",
+      "id": "ITIID-3-1-33",
       "nombre": "TUTORIA",
       "horas_semanales": 1,
       "docentes": [
@@ -1094,12 +1665,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "16:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "17:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-4-1-29",
+      "id": "ITIID-4-1-34",
       "nombre": "ÉTICA PROFESIONAL",
       "horas_semanales": 4,
       "docentes": [
@@ -1119,12 +1701,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "09:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "10:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-4-1-30",
+      "id": "ITIID-4-1-35",
       "nombre": "CÁLCULO DE VARIAS VARIABLES",
       "horas_semanales": 5,
       "docentes": [
@@ -1144,12 +1737,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "09:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "10:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-4-1-31",
+      "id": "ITIID-4-1-36",
       "nombre": "APLICACIONES WEB",
       "horas_semanales": 5,
       "docentes": [
@@ -1169,12 +1773,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "09:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "10:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-4-1-32",
+      "id": "ITIID-4-1-37",
       "nombre": "ESTRUCTURA DE DATOS",
       "horas_semanales": 5,
       "docentes": [
@@ -1194,12 +1809,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "09:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "10:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-4-1-33",
+      "id": "ITIID-4-1-38",
       "nombre": "DESARROLLO DE APLICACIONES MÓVILES",
       "horas_semanales": 6,
       "docentes": [
@@ -1219,12 +1845,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "09:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "10:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-4-1-34",
+      "id": "ITIID-4-1-39",
       "nombre": "ANÁLISIS Y DISEÑO DE SOFTWARE",
       "horas_semanales": 5,
       "docentes": [
@@ -1244,12 +1881,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "09:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "10:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-4-1-35",
+      "id": "ITIID-4-1-40",
       "nombre": "TUTORIA",
       "horas_semanales": 1,
       "docentes": [
@@ -1269,12 +1917,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "09:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "10:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-4-2-36",
+      "id": "ITIID-4-2-41",
       "nombre": "ÉTICA PROFESIONAL",
       "horas_semanales": 4,
       "docentes": [
@@ -1294,12 +1953,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "09:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "10:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-4-2-37",
+      "id": "ITIID-4-2-42",
       "nombre": "CÁLCULO DE VARIAS VARIABLES",
       "horas_semanales": 5,
       "docentes": [
@@ -1319,12 +1989,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "09:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "10:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-4-2-38",
+      "id": "ITIID-4-2-43",
       "nombre": "APLICACIONES WEB",
       "horas_semanales": 5,
       "docentes": [
@@ -1344,12 +2025,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "09:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "10:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-4-2-39",
+      "id": "ITIID-4-2-44",
       "nombre": "ESTRUCTURA DE DATOS",
       "horas_semanales": 5,
       "docentes": [
@@ -1369,12 +2061,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "09:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "10:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-4-2-40",
+      "id": "ITIID-4-2-45",
       "nombre": "DESARROLLO DE APLICACIONES MÓVILES",
       "horas_semanales": 6,
       "docentes": [
@@ -1394,12 +2097,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "09:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "10:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-4-2-41",
+      "id": "ITIID-4-2-46",
       "nombre": "ANÁLISIS Y DISEÑO DE SOFTWARE",
       "horas_semanales": 5,
       "docentes": [
@@ -1419,12 +2133,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "09:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "10:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-4-2-42",
+      "id": "ITIID-4-2-47",
       "nombre": "TUTORIA",
       "horas_semanales": 1,
       "docentes": [
@@ -1444,22 +2169,8 @@
             5
           ],
           "inicio": "07:00",
-          "fin": "18:00"
-        }
-      ]
-    },
-    {
-      "id": "ITIID-4-3-43",
-      "nombre": "ÉTICA PROFESIONAL",
-      "horas_semanales": 4,
-      "docentes": [
-        "PENDIENTE"
-      ],
-      "grupo": "ITIID 4-3",
-      "salones": [
-        "A-ITIID-4-3"
-      ],
-      "franjas": [
+          "fin": "09:00"
+        },
         {
           "dias": [
             1,
@@ -1468,117 +2179,17 @@
             4,
             5
           ],
-          "inicio": "07:00",
-          "fin": "18:00"
-        }
-      ]
-    },
-    {
-      "id": "ITIID-4-3-44",
-      "nombre": "CÁLCULO DE VARIAS VARIABLES",
-      "horas_semanales": 5,
-      "docentes": [
-        "GLORIA"
-      ],
-      "grupo": "ITIID 4-3",
-      "salones": [
-        "A-ITIID-4-3"
-      ],
-      "franjas": [
-        {
-          "dias": [
-            1,
-            2,
-            3,
-            4,
-            5
-          ],
-          "inicio": "07:00",
-          "fin": "18:00"
-        }
-      ]
-    },
-    {
-      "id": "ITIID-4-3-45",
-      "nombre": "APLICACIONES WEB",
-      "horas_semanales": 5,
-      "docentes": [
-        "HUMBERTO"
-      ],
-      "grupo": "ITIID 4-3",
-      "salones": [
-        "A-ITIID-4-3"
-      ],
-      "franjas": [
-        {
-          "dias": [
-            1,
-            2,
-            3,
-            4,
-            5
-          ],
-          "inicio": "07:00",
-          "fin": "18:00"
-        }
-      ]
-    },
-    {
-      "id": "ITIID-4-3-46",
-      "nombre": "ESTRUCTURA DE DATOS",
-      "horas_semanales": 5,
-      "docentes": [
-        "ALBERTO"
-      ],
-      "grupo": "ITIID 4-3",
-      "salones": [
-        "A-ITIID-4-3"
-      ],
-      "franjas": [
-        {
-          "dias": [
-            1,
-            2,
-            3,
-            4,
-            5
-          ],
-          "inicio": "07:00",
-          "fin": "18:00"
-        }
-      ]
-    },
-    {
-      "id": "ITIID-4-3-47",
-      "nombre": "DESARROLLO DE APLICACIONES MÓVILES",
-      "horas_semanales": 6,
-      "docentes": [
-        "MARCO"
-      ],
-      "grupo": "ITIID 4-3",
-      "salones": [
-        "A-ITIID-4-3"
-      ],
-      "franjas": [
-        {
-          "dias": [
-            1,
-            2,
-            3,
-            4,
-            5
-          ],
-          "inicio": "07:00",
+          "inicio": "10:00",
           "fin": "18:00"
         }
       ]
     },
     {
       "id": "ITIID-4-3-48",
-      "nombre": "ANÁLISIS Y DISEÑO DE SOFTWARE",
-      "horas_semanales": 5,
+      "nombre": "ÉTICA PROFESIONAL",
+      "horas_semanales": 4,
       "docentes": [
-        "DIEGO"
+        "PENDIENTE"
       ],
       "grupo": "ITIID 4-3",
       "salones": [
@@ -1600,6 +2211,131 @@
     },
     {
       "id": "ITIID-4-3-49",
+      "nombre": "CÁLCULO DE VARIAS VARIABLES",
+      "horas_semanales": 5,
+      "docentes": [
+        "GLORIA"
+      ],
+      "grupo": "ITIID 4-3",
+      "salones": [
+        "A-ITIID-4-3"
+      ],
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "18:00"
+        }
+      ]
+    },
+    {
+      "id": "ITIID-4-3-50",
+      "nombre": "APLICACIONES WEB",
+      "horas_semanales": 5,
+      "docentes": [
+        "HUMBERTO"
+      ],
+      "grupo": "ITIID 4-3",
+      "salones": [
+        "A-ITIID-4-3"
+      ],
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "18:00"
+        }
+      ]
+    },
+    {
+      "id": "ITIID-4-3-51",
+      "nombre": "ESTRUCTURA DE DATOS",
+      "horas_semanales": 5,
+      "docentes": [
+        "ALBERTO"
+      ],
+      "grupo": "ITIID 4-3",
+      "salones": [
+        "A-ITIID-4-3"
+      ],
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "18:00"
+        }
+      ]
+    },
+    {
+      "id": "ITIID-4-3-52",
+      "nombre": "DESARROLLO DE APLICACIONES MÓVILES",
+      "horas_semanales": 6,
+      "docentes": [
+        "MARCO"
+      ],
+      "grupo": "ITIID 4-3",
+      "salones": [
+        "A-ITIID-4-3"
+      ],
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "18:00"
+        }
+      ]
+    },
+    {
+      "id": "ITIID-4-3-53",
+      "nombre": "ANÁLISIS Y DISEÑO DE SOFTWARE",
+      "horas_semanales": 5,
+      "docentes": [
+        "DIEGO"
+      ],
+      "grupo": "ITIID 4-3",
+      "salones": [
+        "A-ITIID-4-3"
+      ],
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "18:00"
+        }
+      ]
+    },
+    {
+      "id": "ITIID-4-3-54",
       "nombre": "TUTORIA",
       "horas_semanales": 1,
       "docentes": [
@@ -1624,7 +2360,7 @@
       ]
     },
     {
-      "id": "ITIID-7-1-50",
+      "id": "ITIID-7-1-55",
       "nombre": "HABILIDADES GERENCIALES",
       "horas_semanales": 4,
       "docentes": [
@@ -1644,12 +2380,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "10:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "11:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-7-1-51",
+      "id": "ITIID-7-1-56",
       "nombre": "FORMULACIÓN DE PROYECTOS DE TECNOLOGÍA",
       "horas_semanales": 4,
       "docentes": [
@@ -1669,12 +2416,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "10:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "11:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-7-1-52",
+      "id": "ITIID-7-1-57",
       "nombre": "FUNDAMENTOS DE INTELIGENCIA ARTIFICIAL",
       "horas_semanales": 6,
       "docentes": [
@@ -1694,12 +2452,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "10:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "11:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-7-1-53",
+      "id": "ITIID-7-1-58",
       "nombre": "ÉTICA Y LEGISLACIÓN EN TECNOLOGÍAS DE LA INFORMACIÓN",
       "horas_semanales": 4,
       "docentes": [
@@ -1719,12 +2488,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "10:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "11:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-7-1-54",
+      "id": "ITIID-7-1-59",
       "nombre": "BASES DE DATOS EN LA NUBE",
       "horas_semanales": 6,
       "docentes": [
@@ -1744,12 +2524,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "10:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "11:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-7-1-55",
+      "id": "ITIID-7-1-60",
       "nombre": "SEGURIDAD INFORMÁTICA",
       "horas_semanales": 6,
       "docentes": [
@@ -1769,12 +2560,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "10:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "11:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-7-1-56",
+      "id": "ITIID-7-1-61",
       "nombre": "TUTORIA",
       "horas_semanales": 1,
       "docentes": [
@@ -1794,12 +2596,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "10:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "11:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-7-2-57",
+      "id": "ITIID-7-2-62",
       "nombre": "HABILIDADES GERENCIALES",
       "horas_semanales": 4,
       "docentes": [
@@ -1819,12 +2632,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "10:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "11:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-7-2-58",
+      "id": "ITIID-7-2-63",
       "nombre": "FORMULACIÓN DE PROYECTOS DE TECNOLOGÍA",
       "horas_semanales": 4,
       "docentes": [
@@ -1844,12 +2668,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "10:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "11:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-7-2-59",
+      "id": "ITIID-7-2-64",
       "nombre": "FUNDAMENTOS DE INTELIGENCIA ARTIFICIAL",
       "horas_semanales": 6,
       "docentes": [
@@ -1869,12 +2704,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "10:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "11:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-7-2-60",
+      "id": "ITIID-7-2-65",
       "nombre": "ÉTICA Y LEGISLACIÓN EN TECNOLOGÍAS DE LA INFORMACIÓN",
       "horas_semanales": 4,
       "docentes": [
@@ -1894,12 +2740,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "10:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "11:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-7-2-61",
+      "id": "ITIID-7-2-66",
       "nombre": "BASES DE DATOS EN LA NUBE",
       "horas_semanales": 6,
       "docentes": [
@@ -1919,16 +2776,28 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "10:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "11:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-7-2-62",
+      "id": "ITIID-7-2-67",
       "nombre": "SEGURIDAD INFORMÁTICA",
       "horas_semanales": 6,
       "docentes": [
-        "HIRAM"
+        "HIRAM",
+        "JORGE"
       ],
       "grupo": "ITIID 7-2",
       "salones": [
@@ -1944,12 +2813,23 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "10:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "11:00",
           "fin": "18:00"
         }
       ]
     },
     {
-      "id": "ITIID-7-2-63",
+      "id": "ITIID-7-2-68",
       "nombre": "TUTORIA",
       "horas_semanales": 1,
       "docentes": [
@@ -1969,6 +2849,17 @@
             5
           ],
           "inicio": "07:00",
+          "fin": "10:00"
+        },
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "11:00",
           "fin": "18:00"
         }
       ]
@@ -1976,9 +2867,27 @@
   ],
   "salones": [
     {
+      "id": "A-INMERSION",
+      "nombre": "Aula Inmersión",
+      "capacidad": 35,
+      "franjas": [
+        {
+          "dias": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "inicio": "07:00",
+          "fin": "18:00"
+        }
+      ]
+    },
+    {
       "id": "A-ITIID-1-1",
       "nombre": "Aula ITIID 1-1",
-      "capacidad": 40,
+      "capacidad": 35,
       "franjas": [
         {
           "dias": [
@@ -1996,7 +2905,7 @@
     {
       "id": "A-ITIID-1-2",
       "nombre": "Aula ITIID 1-2",
-      "capacidad": 40,
+      "capacidad": 35,
       "franjas": [
         {
           "dias": [
@@ -2014,7 +2923,7 @@
     {
       "id": "A-ITIID-1-3",
       "nombre": "Aula ITIID 1-3",
-      "capacidad": 40,
+      "capacidad": 35,
       "franjas": [
         {
           "dias": [
@@ -2032,7 +2941,7 @@
     {
       "id": "A-ITIID-3-1",
       "nombre": "Aula ITIID 3-1",
-      "capacidad": 40,
+      "capacidad": 35,
       "franjas": [
         {
           "dias": [
@@ -2050,7 +2959,7 @@
     {
       "id": "A-ITIID-4-1",
       "nombre": "Aula ITIID 4-1",
-      "capacidad": 40,
+      "capacidad": 35,
       "franjas": [
         {
           "dias": [
@@ -2068,7 +2977,7 @@
     {
       "id": "A-ITIID-4-2",
       "nombre": "Aula ITIID 4-2",
-      "capacidad": 40,
+      "capacidad": 35,
       "franjas": [
         {
           "dias": [
@@ -2086,7 +2995,7 @@
     {
       "id": "A-ITIID-4-3",
       "nombre": "Aula ITIID 4-3",
-      "capacidad": 40,
+      "capacidad": 35,
       "franjas": [
         {
           "dias": [
@@ -2104,7 +3013,7 @@
     {
       "id": "A-ITIID-7-1",
       "nombre": "Aula ITIID 7-1",
-      "capacidad": 40,
+      "capacidad": 35,
       "franjas": [
         {
           "dias": [
@@ -2122,7 +3031,7 @@
     {
       "id": "A-ITIID-7-2",
       "nombre": "Aula ITIID 7-2",
-      "capacidad": 40,
+      "capacidad": 35,
       "franjas": [
         {
           "dias": [
@@ -2138,16 +3047,2775 @@
       ]
     }
   ],
+  "preferencias_docentes": {
+    "AVILES": [
+      {
+        "asignatura": "PROGRAMACIÓN PARA INTELIGENCIA ARTIFICIAL",
+        "prioridad": 1,
+        "cuatrimestre": 8
+      },
+      {
+        "asignatura": "FUNDAMENTOS DE INTELIGENCIA ARTIFICIAL",
+        "prioridad": 2,
+        "cuatrimestre": 7
+      },
+      {
+        "asignatura": "PROBABILIDAD Y ESTADÍSTICA",
+        "prioridad": 3,
+        "cuatrimestre": 2
+      },
+      {
+        "asignatura": "PROYECTO INTEGRADOR I",
+        "prioridad": 4,
+        "cuatrimestre": 3
+      },
+      {
+        "asignatura": "COMUNICACIÓN Y HABILIDADES DIGITALES",
+        "prioridad": 5,
+        "cuatrimestre": 1
+      },
+      {
+        "asignatura": "Tutoria",
+        "prioridad": null,
+        "cuatrimestre": null
+      }
+    ],
+    "SAID": [
+      {
+        "asignatura": "PROGRAMACIÓN PARA INTELIGENCIA ARTIFICIAL",
+        "prioridad": 1,
+        "cuatrimestre": 8
+      },
+      {
+        "asignatura": "INTERNET DE LAS COSAS",
+        "prioridad": 2,
+        "cuatrimestre": 9
+      },
+      {
+        "asignatura": "PROGRAMACIÓN ORIENTADA A OBJETOS",
+        "prioridad": 3,
+        "cuatrimestre": 3
+      },
+      {
+        "asignatura": "FUNDAMENTOS DE INTELIGENCIA ARTIFICIAL",
+        "prioridad": 5,
+        "cuatrimestre": 7
+      },
+      {
+        "asignatura": "ESTRUCTURA DE DATOS",
+        "prioridad": 4,
+        "cuatrimestre": 4
+      },
+      {
+        "asignatura": "Tutoria",
+        "prioridad": null,
+        "cuatrimestre": null
+      }
+    ],
+    "MARCO": [
+      {
+        "asignatura": "DESARROLLO DE APLICACIONES MÓVILES",
+        "prioridad": 1,
+        "cuatrimestre": 4
+      },
+      {
+        "asignatura": "PROYECTO INTEGRADOR II",
+        "prioridad": 2,
+        "cuatrimestre": 5
+      },
+      {
+        "asignatura": "PROYECTO INTEGRADOR I",
+        "prioridad": 3,
+        "cuatrimestre": 3
+      },
+      {
+        "asignatura": "PROYECTO INTEGRADOR III",
+        "prioridad": 4,
+        "cuatrimestre": 9
+      },
+      {
+        "asignatura": "OPTATIVA II",
+        "prioridad": 5,
+        "cuatrimestre": 8
+      },
+      {
+        "asignatura": "Tutoria",
+        "prioridad": null,
+        "cuatrimestre": null
+      }
+    ],
+    "JORGE": [
+      {
+        "asignatura": "FORMULACION DE PROYECTOS DE TECNOLOGIAS DE LA INFORMACION",
+        "prioridad": 1,
+        "cuatrimestre": 7
+      },
+      {
+        "asignatura": "FUNDAMENTOS DE PROGRAMACIÓN",
+        "prioridad": 2,
+        "cuatrimestre": 1
+      },
+      {
+        "asignatura": "PROGRAMACIÓN ESTRUCTURADA",
+        "prioridad": 3,
+        "cuatrimestre": 2
+      },
+      {
+        "asignatura": "PROYECTO INTEGRADOR I",
+        "prioridad": 4,
+        "cuatrimestre": 3
+      },
+      {
+        "asignatura": "Tutoria",
+        "prioridad": null,
+        "cuatrimestre": null
+      }
+    ],
+    "HIRAM": [
+      {
+        "asignatura": "FUNDAMENTOS DE REDES",
+        "prioridad": 1,
+        "cuatrimestre": 1
+      },
+      {
+        "asignatura": "CONMUTACIÓN Y ENRUTAMIENTO DE REDES",
+        "prioridad": 2,
+        "cuatrimestre": 2
+      },
+      {
+        "asignatura": "PROYECTO INTEGRADOR I",
+        "prioridad": 3,
+        "cuatrimestre": 3
+      },
+      {
+        "asignatura": "SEGURIDAD INFORMÁTICA",
+        "prioridad": 5,
+        "cuatrimestre": 7
+      },
+      {
+        "asignatura": "Tutoria",
+        "prioridad": null,
+        "cuatrimestre": null
+      }
+    ],
+    "FIDE": [
+      {
+        "asignatura": "FUNDAMENTOS DE INTELIGENCIA ARTIFICIAL",
+        "prioridad": 1,
+        "cuatrimestre": 7
+      },
+      {
+        "asignatura": "GESTIÓN DE PROYECTOS DE TECNOLOGÍA",
+        "prioridad": 3,
+        "cuatrimestre": 8
+      },
+      {
+        "asignatura": "EVALUACIÓN DE PROYECTOS DE TECNOLOGÍA",
+        "prioridad": 5,
+        "cuatrimestre": 9
+      },
+      {
+        "asignatura": "PROGRAMACIÓN ESTRUCTURADA",
+        "prioridad": 4,
+        "cuatrimestre": 2
+      },
+      {
+        "asignatura": "TÓPICOS DE CALIDAD PARA EL DISEÑO DE SOFTWARE",
+        "prioridad": 2,
+        "cuatrimestre": 3
+      },
+      {
+        "asignatura": "Tutoria",
+        "prioridad": null,
+        "cuatrimestre": null
+      }
+    ],
+    "HUMBERTO": [
+      {
+        "asignatura": "APLICACIONES WEB",
+        "prioridad": 1,
+        "cuatrimestre": 4
+      },
+      {
+        "asignatura": "BASES DE DATOS",
+        "prioridad": 2,
+        "cuatrimestre": 3
+      },
+      {
+        "asignatura": "APLICACIONES WEB ORIENTADAS A SERVICIOS",
+        "prioridad": 3,
+        "cuatrimestre": 5
+      },
+      {
+        "asignatura": "PROGRAMACIÓN ESTRUCTURADA",
+        "prioridad": 4,
+        "cuatrimestre": 2
+      },
+      {
+        "asignatura": "GESTIÓN DE PROYECTOS DE TECNOLOGÍA",
+        "prioridad": 5,
+        "cuatrimestre": 8
+      },
+      {
+        "asignatura": "Tutoria",
+        "prioridad": null,
+        "cuatrimestre": null
+      }
+    ],
+    "ISRAEL": [
+      {
+        "asignatura": "SEGURIDAD INFORMÁTICA",
+        "prioridad": 1,
+        "cuatrimestre": 7
+      },
+      {
+        "asignatura": "INFORMÁTICA FORENSE",
+        "prioridad": 2,
+        "cuatrimestre": 8
+      },
+      {
+        "asignatura": "FUNDAMENTOS DE REDES",
+        "prioridad": 3,
+        "cuatrimestre": 1
+      },
+      {
+        "asignatura": "SISTEMAS OPERATIVOS",
+        "prioridad": 4,
+        "cuatrimestre": 2
+      },
+      {
+        "asignatura": "CONMUTACIÓN Y ENRUTAMIENTO DE REDES",
+        "prioridad": 5,
+        "cuatrimestre": 2
+      },
+      {
+        "asignatura": "Tutoria",
+        "prioridad": null,
+        "cuatrimestre": null
+      }
+    ],
+    "MASCORRO": [
+      {
+        "asignatura": "FÍSICA",
+        "prioridad": 1,
+        "cuatrimestre": 2
+      },
+      {
+        "asignatura": "PROGRAMACIÓN ESTRUCTURADA",
+        "prioridad": 3,
+        "cuatrimestre": 2
+      },
+      {
+        "asignatura": "SISTEMAS OPERATIVOS",
+        "prioridad": 2,
+        "cuatrimestre": 6
+      },
+      {
+        "asignatura": "FUNDAMENTOS MATEMÁTICOS",
+        "prioridad": 4,
+        "cuatrimestre": 1
+      },
+      {
+        "asignatura": "FUNDAMENTOS DE PROGRAMACIÓN",
+        "prioridad": 5,
+        "cuatrimestre": 1
+      }
+    ],
+    "ROBERTO": [
+      {
+        "asignatura": "ANÁLISIS Y DISEÑO DE SOFTWARE",
+        "prioridad": 2,
+        "cuatrimestre": 4
+      },
+      {
+        "asignatura": "BASES DE DATOS AVANZADAS",
+        "prioridad": 3,
+        "cuatrimestre": 5
+      },
+      {
+        "asignatura": "BASES DE DATOS",
+        "prioridad": 4,
+        "cuatrimestre": 3
+      },
+      {
+        "asignatura": "BASE DE DATOS EN LA NUBE",
+        "prioridad": 5,
+        "cuatrimestre": 7
+      },
+      {
+        "asignatura": "APLICACIONES WEB",
+        "prioridad": 1,
+        "cuatrimestre": 4
+      },
+      {
+        "asignatura": "APLICACIONES WEB ORIENTADAS A SERVICIOS",
+        "prioridad": 1,
+        "cuatrimestre": 5
+      }
+    ],
+    "ERNESTO": [
+      {
+        "asignatura": "COMUNICACIÓN Y HABILIDADES DIGITALES",
+        "prioridad": 1,
+        "cuatrimestre": 1
+      },
+      {
+        "asignatura": "FUNDAMENTOS DE PROGRAMACIÓN",
+        "prioridad": 4,
+        "cuatrimestre": 1
+      },
+      {
+        "asignatura": "FUNDAMENTOS MATEMÁTICOS",
+        "prioridad": 5,
+        "cuatrimestre": 1
+      },
+      {
+        "asignatura": "PROGRAMACIÓN ESTRUCTURADA",
+        "prioridad": 2,
+        "cuatrimestre": 2
+      },
+      {
+        "asignatura": "Tutoria",
+        "prioridad": null,
+        "cuatrimestre": null
+      },
+      {
+        "asignatura": "ANÁLISIS Y DISEÑO DE SOFTWARE",
+        "prioridad": 3,
+        "cuatrimestre": 4
+      }
+    ],
+    "DIEGO": [
+      {
+        "asignatura": "PROGRAMACIÓN ORIENTADA A OBJETOS",
+        "prioridad": 1,
+        "cuatrimestre": 3
+      },
+      {
+        "asignatura": "TÓPICOS DE CALIDAD PARA EL DISEÑO DE SOFTWARE",
+        "prioridad": 5,
+        "cuatrimestre": 3
+      },
+      {
+        "asignatura": "ESTRUCTURA DE DATOS",
+        "prioridad": 2,
+        "cuatrimestre": 4
+      },
+      {
+        "asignatura": "ANÁLISIS Y DISEÑO DE SOFTWARE",
+        "prioridad": 3,
+        "cuatrimestre": 4
+      },
+      {
+        "asignatura": "ESTÁNDARES Y MÉTRICAS PARA EL DESARROLLO DE SOFTWARE",
+        "prioridad": 4,
+        "cuatrimestre": 5
+      },
+      {
+        "asignatura": "FUNDAMENTOS DE PROGRAMACIÓN",
+        "prioridad": 2,
+        "cuatrimestre": 1
+      },
+      {
+        "asignatura": "Tutoria",
+        "prioridad": null,
+        "cuatrimestre": null
+      }
+    ],
+    "CHRISTAN": [
+      {
+        "asignatura": "FUNDAMENTOS DE REDES",
+        "prioridad": 5,
+        "cuatrimestre": 1
+      },
+      {
+        "asignatura": "COMUNICACIÓN Y HABILIDADES DIGITALES",
+        "prioridad": 4,
+        "cuatrimestre": 1
+      },
+      {
+        "asignatura": "TÓPICOS DE CALIDAD PARA EL DISEÑO DE SOFTWARE",
+        "prioridad": 3,
+        "cuatrimestre": 3
+      },
+      {
+        "asignatura": "ESTÁNDARES Y MÉTRICAS PARA EL DESARROLLO DE SOFTWARE",
+        "prioridad": 2,
+        "cuatrimestre": 2
+      },
+      {
+        "asignatura": "FUNDAMENTOS DE PROGRAMACIÓN",
+        "prioridad": 1,
+        "cuatrimestre": 1
+      },
+      {
+        "asignatura": "FUNDAMENTOS MATEMÁTICOS",
+        "prioridad": 2,
+        "cuatrimestre": 1
+      }
+    ],
+    "ALBERTO": [
+      {
+        "asignatura": "APLICACIONES WEB",
+        "prioridad": 1,
+        "cuatrimestre": 4
+      },
+      {
+        "asignatura": "ESTRUCTURA DE DATOS",
+        "prioridad": 2,
+        "cuatrimestre": 4
+      },
+      {
+        "asignatura": "BASES DE DATOS",
+        "prioridad": 3,
+        "cuatrimestre": 3
+      },
+      {
+        "asignatura": "BASE DE DATOS EN LA NUBE",
+        "prioridad": 4,
+        "cuatrimestre": 7
+      }
+    ],
+    "GLORIA": [
+      {
+        "asignatura": "FUNDAMENTOS MATEMÁTICOS",
+        "prioridad": 5,
+        "cuatrimestre": 1
+      },
+      {
+        "asignatura": "CÁLCULO DIFERENCIAL",
+        "prioridad": 4,
+        "cuatrimestre": 2
+      },
+      {
+        "asignatura": "CÁLCULO INTEGRAL",
+        "prioridad": 3,
+        "cuatrimestre": 3
+      },
+      {
+        "asignatura": "CÁLCULO DE VARIAS VARIABLES",
+        "prioridad": 2,
+        "cuatrimestre": 4
+      },
+      {
+        "asignatura": "ECUACIONES DIFERENCIALES",
+        "prioridad": 1,
+        "cuatrimestre": 5
+      }
+    ],
+    "LIDIA": [
+      {
+        "asignatura": "FUNDAMENTOS DE PROGRAMACIÓN",
+        "prioridad": 1,
+        "cuatrimestre": 1
+      },
+      {
+        "asignatura": "COMUNICACIÓN Y HABILIDADES DIGITALES",
+        "prioridad": 2,
+        "cuatrimestre": 1
+      },
+      {
+        "asignatura": "PROGRAMACIÓN ESTRUCTURADA",
+        "prioridad": 3,
+        "cuatrimestre": 2
+      },
+      {
+        "asignatura": "TÓPICOS DE CALIDAD PARA EL DISEÑO DE SOFTWARE",
+        "prioridad": 4,
+        "cuatrimestre": 3
+      },
+      {
+        "asignatura": "ÉTICA Y LEGISLACIÓN EN TECNOLOGÍAS DE LA INFORMACIÓN",
+        "prioridad": 5,
+        "cuatrimestre": 7
+      },
+      {
+        "asignatura": "Tutoria",
+        "prioridad": null,
+        "cuatrimestre": null
+      }
+    ],
+    "HUGO": [
+      {
+        "asignatura": "APLICACIONES WEB",
+        "prioridad": 1,
+        "cuatrimestre": 4
+      },
+      {
+        "asignatura": "DESARROLLO DE APLICACIONES MÓVILES",
+        "prioridad": 2,
+        "cuatrimestre": 4
+      },
+      {
+        "asignatura": "APLICACIONES WEB ORIENTADAS A SERVICIOS",
+        "prioridad": 3,
+        "cuatrimestre": 5
+      },
+      {
+        "asignatura": "BASES DE DATOS",
+        "prioridad": 4,
+        "cuatrimestre": 3
+      }
+    ],
+    "EMANUEL": [
+      {
+        "asignatura": "FUNDAMENTOS MATEMÁTICOS",
+        "prioridad": 1,
+        "cuatrimestre": 1
+      },
+      {
+        "asignatura": "FÍSICA",
+        "prioridad": 2,
+        "cuatrimestre": 1
+      },
+      {
+        "asignatura": "CÁLCULO DIFERENCIAL",
+        "prioridad": 3,
+        "cuatrimestre": 2
+      },
+      {
+        "asignatura": "CÁLCULO INTEGRAL",
+        "prioridad": 4,
+        "cuatrimestre": 3
+      },
+      {
+        "asignatura": "CÁLCULO DE VARIAS VARIABLES",
+        "prioridad": 5,
+        "cuatrimestre": 4
+      },
+      {
+        "asignatura": "ECUACIONES DIFERENCIALES",
+        "prioridad": 5,
+        "cuatrimestre": 5
+      },
+      {
+        "asignatura": "FÍSICA",
+        "prioridad": null,
+        "cuatrimestre": null
+      }
+    ],
+    "ALEJANDRO": [
+      {
+        "asignatura": "DESARROLLO HUMANO Y VALORES",
+        "prioridad": 1,
+        "cuatrimestre": 1
+      },
+      {
+        "asignatura": "HABILIDADES SOCIOEMOCIONALES Y MANEJO DE CONFLICTOS",
+        "prioridad": 2,
+        "cuatrimestre": 2
+      },
+      {
+        "asignatura": "DESARROLLO DEL PENSAMIENTO Y TOMA DE DECISIONES",
+        "prioridad": 3,
+        "cuatrimestre": 3
+      },
+      {
+        "asignatura": "ÉTICA PROFESIONAL",
+        "prioridad": 4,
+        "cuatrimestre": 4
+      },
+      {
+        "asignatura": "LIDERAZGO DE EQUIPOS DE ALTO DESEMPEÑO",
+        "prioridad": 5,
+        "cuatrimestre": 5
+      },
+      {
+        "asignatura": "FÍSICA",
+        "prioridad": null,
+        "cuatrimestre": null
+      }
+    ],
+    "JAMETH": [
+      {
+        "asignatura": "DESARROLLO HUMANO Y VALORES",
+        "prioridad": 1,
+        "cuatrimestre": 1
+      },
+      {
+        "asignatura": "HABILIDADES SOCIOEMOCIONALES Y MANEJO DE CONFLICTOS",
+        "prioridad": 2,
+        "cuatrimestre": 2
+      },
+      {
+        "asignatura": "DESARROLLO DEL PENSAMIENTO Y TOMA DE DECISIONES",
+        "prioridad": 3,
+        "cuatrimestre": 3
+      },
+      {
+        "asignatura": "ÉTICA PROFESIONAL",
+        "prioridad": 4,
+        "cuatrimestre": 4
+      },
+      {
+        "asignatura": "LIDERAZGO DE EQUIPOS DE ALTO DESEMPEÑO",
+        "prioridad": 5,
+        "cuatrimestre": 5
+      }
+    ],
+    "GERARDO": [
+      {
+        "asignatura": "PROBABILIDAD Y ESTADÍSTICA",
+        "prioridad": 1,
+        "cuatrimestre": 2
+      }
+    ],
+    "IRIS": [
+      {
+        "asignatura": "DESARROLLO HUMANO Y VALORES",
+        "prioridad": 1,
+        "cuatrimestre": 1
+      },
+      {
+        "asignatura": "HABILIDADES SOCIOEMOCIONALES Y MANEJO DE CONFLICTOS",
+        "prioridad": 2,
+        "cuatrimestre": 2
+      },
+      {
+        "asignatura": "DESARROLLO DEL PENSAMIENTO Y TOMA DE DECISIONES",
+        "prioridad": 3,
+        "cuatrimestre": 3
+      },
+      {
+        "asignatura": "ÉTICA PROFESIONAL",
+        "prioridad": 4,
+        "cuatrimestre": 4
+      },
+      {
+        "asignatura": "LIDERAZGO DE EQUIPOS DE ALTO DESEMPEÑO",
+        "prioridad": 5,
+        "cuatrimestre": 5
+      }
+    ],
+    "SHEY": [
+      {
+        "asignatura": "COMUNICACIÓN Y HABILIDADES DIGITALES",
+        "prioridad": 1,
+        "cuatrimestre": 3
+      }
+    ],
+    "RAMIRO-MARTINEZ-JARAMILLO": [
+      {
+        "asignatura": "FUNDAMENTOS MATEMÁTICOS",
+        "prioridad": 1,
+        "cuatrimestre": 1
+      }
+    ],
+    "FEDERICO": [
+      {
+        "asignatura": "FÍSICA",
+        "prioridad": 1,
+        "cuatrimestre": 1
+      }
+    ]
+  },
   "advertencias": [
-    "ITIID 1-1: INGLÉS I (5 h) sin docente asignado en la Matriz",
-    "ITIID 1-2: INGLÉS I (5 h) sin docente asignado en la Matriz",
-    "ITIID 1-3: INGLÉS I (5 h) sin docente asignado en la Matriz",
-    "ITIID 3-1: INGLÉS III (5 h) sin docente asignado en la Matriz",
-    "ITIID 4-1: INGLÉS IV (5 h) sin docente asignado en la Matriz",
-    "ITIID 4-2: INGLÉS IV (5 h) sin docente asignado en la Matriz",
-    "ITIID 4-3: INGLÉS IV (5 h) sin docente asignado en la Matriz",
-    "ITIID 7-1: INGLÉS VI (5 h) sin docente asignado en la Matriz",
-    "ITIID 7-2: INGLÉS VI (5 h) sin docente asignado en la Matriz"
+    "Inmersión: INGLÉS Inm (5 h) gestionada en Franjas inglés",
+    "ITIID 1-1: INGLÉS I (5 h) gestionada en Franjas inglés",
+    "ITIID 1-2: INGLÉS I (5 h) gestionada en Franjas inglés",
+    "ITIID 1-3: INGLÉS I (5 h) gestionada en Franjas inglés",
+    "ITIID 3-1: INGLÉS III (5 h) gestionada en Franjas inglés",
+    "ITIID 4-1: INGLÉS IV (5 h) gestionada en Franjas inglés",
+    "ITIID 4-2: INGLÉS IV (5 h) gestionada en Franjas inglés",
+    "ITIID 4-3: INGLÉS IV (5 h) gestionada en Franjas inglés",
+    "ITIID 7-1: INGLÉS VI (5 h) gestionada en Franjas inglés",
+    "ITIID 7-2: INGLÉS VI (5 h) gestionada en Franjas inglés",
+    "Inmersión · HABILIDADES PARA APRENDER: Matriz=5h, Horario=4h (ajustado a Horario)"
+  ],
+  "asignaciones_manual": [
+    {
+      "asignatura": "ITIID-1-1-10",
+      "docente": "LIDIA",
+      "salon": "A-ITIID-1-1",
+      "dia": 1,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-15",
+      "docente": "ISRAEL",
+      "salon": "A-ITIID-1-2",
+      "dia": 1,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-24",
+      "docente": "MASCORRO",
+      "salon": "A-ITIID-1-3",
+      "dia": 1,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-38",
+      "docente": "HUGO",
+      "salon": "A-ITIID-4-1",
+      "dia": 1,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-43",
+      "docente": "HUMBERTO",
+      "salon": "A-ITIID-4-2",
+      "dia": 1,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-49",
+      "docente": "GLORIA",
+      "salon": "A-ITIID-4-3",
+      "dia": 1,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-55",
+      "docente": "JAMETH",
+      "salon": "A-ITIID-7-1",
+      "dia": 1,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-66",
+      "docente": "ROBERTO",
+      "salon": "A-ITIID-7-2",
+      "dia": 1,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-1-1-09",
+      "docente": "MASCORRO",
+      "salon": "A-ITIID-1-1",
+      "dia": 1,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-39",
+      "docente": "ROBERTO",
+      "salon": "A-ITIID-4-1",
+      "dia": 1,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-42",
+      "docente": "GLORIA",
+      "salon": "A-ITIID-4-2",
+      "dia": 1,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-50",
+      "docente": "HUMBERTO",
+      "salon": "A-ITIID-4-3",
+      "dia": 1,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-60",
+      "docente": "ISRAEL",
+      "salon": "A-ITIID-7-1",
+      "dia": 1,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-65",
+      "docente": "LIDIA",
+      "salon": "A-ITIID-7-2",
+      "dia": 1,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ITIID-1-1-07",
+      "docente": "CHRISTAN",
+      "salon": "A-ITIID-1-1",
+      "dia": 1,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-17",
+      "docente": "ROBERTO",
+      "salon": "A-ITIID-1-2",
+      "dia": 1,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-25",
+      "docente": "AVILES",
+      "salon": "A-ITIID-1-3",
+      "dia": 1,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-56",
+      "docente": "JORGE",
+      "salon": "A-ITIID-7-1",
+      "dia": 1,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-62",
+      "docente": "IRIS",
+      "salon": "A-ITIID-7-2",
+      "dia": 1,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "ITIID-1-1-08",
+      "docente": "HIRAM",
+      "salon": "A-ITIID-1-1",
+      "dia": 1,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-14",
+      "docente": "CHRISTAN",
+      "salon": "A-ITIID-1-2",
+      "dia": 1,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-23",
+      "docente": "EMANUEL",
+      "salon": "A-ITIID-1-3",
+      "dia": 1,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-27",
+      "docente": "GERARDO",
+      "salon": "A-ITIID-3-1",
+      "dia": 1,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-36",
+      "docente": "ALBERTO",
+      "salon": "A-ITIID-4-1",
+      "dia": 1,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-41",
+      "docente": "JAMETH",
+      "salon": "A-ITIID-4-2",
+      "dia": 1,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-52",
+      "docente": "MARCO",
+      "salon": "A-ITIID-4-3",
+      "dia": 1,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-1-1-06",
+      "docente": "ALEJANDRO",
+      "salon": "A-ITIID-1-1",
+      "dia": 1,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-14",
+      "docente": "CHRISTAN",
+      "salon": "A-ITIID-1-2",
+      "dia": 1,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-23",
+      "docente": "EMANUEL",
+      "salon": "A-ITIID-1-3",
+      "dia": 1,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-33",
+      "docente": "SAID",
+      "salon": "A-ITIID-3-1",
+      "dia": 1,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-37",
+      "docente": "DIEGO",
+      "salon": "A-ITIID-4-1",
+      "dia": 1,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-45",
+      "docente": "MARCO",
+      "salon": "A-ITIID-4-2",
+      "dia": 1,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-48",
+      "docente": "PENDIENTE",
+      "salon": "A-ITIID-4-3",
+      "dia": 1,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-59",
+      "docente": "ALBERTO",
+      "salon": "A-ITIID-7-1",
+      "dia": 1,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-63",
+      "docente": "JORGE",
+      "salon": "A-ITIID-7-2",
+      "dia": 1,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-1-1-11",
+      "docente": "ERNESTO",
+      "salon": "A-ITIID-1-1",
+      "dia": 1,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-18",
+      "docente": "AVILES",
+      "salon": "A-ITIID-1-2",
+      "dia": 1,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-21",
+      "docente": "CHRISTAN",
+      "salon": "A-ITIID-1-3",
+      "dia": 1,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-31",
+      "docente": "SAID",
+      "salon": "A-ITIID-3-1",
+      "dia": 1,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-35",
+      "docente": "EMANUEL",
+      "salon": "A-ITIID-4-1",
+      "dia": 1,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-46",
+      "docente": "DIEGO",
+      "salon": "A-ITIID-4-2",
+      "dia": 1,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-48",
+      "docente": "PENDIENTE",
+      "salon": "A-ITIID-4-3",
+      "dia": 1,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-59",
+      "docente": "ALBERTO",
+      "salon": "A-ITIID-7-1",
+      "dia": 1,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-67",
+      "docente": "HIRAM",
+      "salon": "A-ITIID-7-2",
+      "dia": 1,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-1-1-11",
+      "docente": "ERNESTO",
+      "salon": "A-ITIID-1-1",
+      "dia": 1,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-16",
+      "docente": "EMANUEL",
+      "salon": "A-ITIID-1-2",
+      "dia": 1,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-21",
+      "docente": "CHRISTAN",
+      "salon": "A-ITIID-1-3",
+      "dia": 1,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-30",
+      "docente": "HUGO",
+      "salon": "A-ITIID-3-1",
+      "dia": 1,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-34",
+      "docente": "ALEJANDRO",
+      "salon": "A-ITIID-4-1",
+      "dia": 1,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-44",
+      "docente": "ALBERTO",
+      "salon": "A-ITIID-4-2",
+      "dia": 1,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-53",
+      "docente": "DIEGO",
+      "salon": "A-ITIID-4-3",
+      "dia": 1,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-57",
+      "docente": "SAID",
+      "salon": "A-ITIID-7-1",
+      "dia": 1,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-64",
+      "docente": "FIDE",
+      "salon": "A-ITIID-7-2",
+      "dia": 1,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "INMERSION-01",
+      "docente": "JORGE",
+      "salon": "A-INMERSION",
+      "dia": 1,
+      "inicio": "14:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-22",
+      "docente": "HIRAM",
+      "salon": "A-ITIID-1-3",
+      "dia": 1,
+      "inicio": "14:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-30",
+      "docente": "HUGO",
+      "salon": "A-ITIID-3-1",
+      "dia": 1,
+      "inicio": "14:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-57",
+      "docente": "SAID",
+      "salon": "A-ITIID-7-1",
+      "dia": 1,
+      "inicio": "14:00"
+    },
+    {
+      "asignatura": "INMERSION-02",
+      "docente": "ERNESTO",
+      "salon": "A-INMERSION",
+      "dia": 1,
+      "inicio": "15:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-32",
+      "docente": "AVILES",
+      "salon": "A-ITIID-3-1",
+      "dia": 1,
+      "inicio": "15:00"
+    },
+    {
+      "asignatura": "INMERSION-03",
+      "docente": "BADILLO",
+      "salon": "A-INMERSION",
+      "dia": 1,
+      "inicio": "16:00"
+    },
+    {
+      "asignatura": "INMERSION-03",
+      "docente": "BADILLO",
+      "salon": "A-INMERSION",
+      "dia": 1,
+      "inicio": "17:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-29",
+      "docente": "ERNESTO",
+      "salon": "A-ITIID-3-1",
+      "dia": 1,
+      "inicio": "17:00"
+    },
+    {
+      "asignatura": "ITIID-1-1-10",
+      "docente": "LIDIA",
+      "salon": "A-ITIID-1-1",
+      "dia": 2,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-15",
+      "docente": "ISRAEL",
+      "salon": "A-ITIID-1-2",
+      "dia": 2,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-24",
+      "docente": "MASCORRO",
+      "salon": "A-ITIID-1-3",
+      "dia": 2,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-38",
+      "docente": "HUGO",
+      "salon": "A-ITIID-4-1",
+      "dia": 2,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-43",
+      "docente": "HUMBERTO",
+      "salon": "A-ITIID-4-2",
+      "dia": 2,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-49",
+      "docente": "GLORIA",
+      "salon": "A-ITIID-4-3",
+      "dia": 2,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-55",
+      "docente": "JAMETH",
+      "salon": "A-ITIID-7-1",
+      "dia": 2,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-66",
+      "docente": "ROBERTO",
+      "salon": "A-ITIID-7-2",
+      "dia": 2,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-1-1-09",
+      "docente": "MASCORRO",
+      "salon": "A-ITIID-1-1",
+      "dia": 2,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-39",
+      "docente": "ROBERTO",
+      "salon": "A-ITIID-4-1",
+      "dia": 2,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-42",
+      "docente": "GLORIA",
+      "salon": "A-ITIID-4-2",
+      "dia": 2,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-50",
+      "docente": "HUMBERTO",
+      "salon": "A-ITIID-4-3",
+      "dia": 2,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-60",
+      "docente": "ISRAEL",
+      "salon": "A-ITIID-7-1",
+      "dia": 2,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-65",
+      "docente": "LIDIA",
+      "salon": "A-ITIID-7-2",
+      "dia": 2,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ITIID-1-1-07",
+      "docente": "CHRISTAN",
+      "salon": "A-ITIID-1-1",
+      "dia": 2,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-17",
+      "docente": "ROBERTO",
+      "salon": "A-ITIID-1-2",
+      "dia": 2,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-23",
+      "docente": "EMANUEL",
+      "salon": "A-ITIID-1-3",
+      "dia": 2,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-56",
+      "docente": "JORGE",
+      "salon": "A-ITIID-7-1",
+      "dia": 2,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-62",
+      "docente": "IRIS",
+      "salon": "A-ITIID-7-2",
+      "dia": 2,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "ITIID-1-1-07",
+      "docente": "CHRISTAN",
+      "salon": "A-ITIID-1-1",
+      "dia": 2,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-13",
+      "docente": "PENDIENTE",
+      "salon": "A-ITIID-1-2",
+      "dia": 2,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-25",
+      "docente": "AVILES",
+      "salon": "A-ITIID-1-3",
+      "dia": 2,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-27",
+      "docente": "GERARDO",
+      "salon": "A-ITIID-3-1",
+      "dia": 2,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-36",
+      "docente": "ALBERTO",
+      "salon": "A-ITIID-4-1",
+      "dia": 2,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-41",
+      "docente": "JAMETH",
+      "salon": "A-ITIID-4-2",
+      "dia": 2,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-52",
+      "docente": "MARCO",
+      "salon": "A-ITIID-4-3",
+      "dia": 2,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-1-1-06",
+      "docente": "ALEJANDRO",
+      "salon": "A-ITIID-1-1",
+      "dia": 2,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-14",
+      "docente": "CHRISTAN",
+      "salon": "A-ITIID-1-2",
+      "dia": 2,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-26",
+      "docente": "HIRAM",
+      "salon": "A-ITIID-1-3",
+      "dia": 2,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-28",
+      "docente": "EMANUEL",
+      "salon": "A-ITIID-3-1",
+      "dia": 2,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-37",
+      "docente": "DIEGO",
+      "salon": "A-ITIID-4-1",
+      "dia": 2,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-45",
+      "docente": "MARCO",
+      "salon": "A-ITIID-4-2",
+      "dia": 2,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-54",
+      "docente": "PENDIENTE",
+      "salon": "A-ITIID-4-3",
+      "dia": 2,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-59",
+      "docente": "ALBERTO",
+      "salon": "A-ITIID-7-1",
+      "dia": 2,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-63",
+      "docente": "JORGE",
+      "salon": "A-ITIID-7-2",
+      "dia": 2,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-1-1-11",
+      "docente": "ERNESTO",
+      "salon": "A-ITIID-1-1",
+      "dia": 2,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-19",
+      "docente": "AVILES",
+      "salon": "A-ITIID-1-2",
+      "dia": 2,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-20",
+      "docente": "ALEJANDRO",
+      "salon": "A-ITIID-1-3",
+      "dia": 2,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-31",
+      "docente": "SAID",
+      "salon": "A-ITIID-3-1",
+      "dia": 2,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-35",
+      "docente": "EMANUEL",
+      "salon": "A-ITIID-4-1",
+      "dia": 2,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-45",
+      "docente": "MARCO",
+      "salon": "A-ITIID-4-2",
+      "dia": 2,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-53",
+      "docente": "DIEGO",
+      "salon": "A-ITIID-4-3",
+      "dia": 2,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-59",
+      "docente": "ALBERTO",
+      "salon": "A-ITIID-7-1",
+      "dia": 2,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-67",
+      "docente": "HIRAM",
+      "salon": "A-ITIID-7-2",
+      "dia": 2,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-1-1-11",
+      "docente": "ERNESTO",
+      "salon": "A-ITIID-1-1",
+      "dia": 2,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-16",
+      "docente": "EMANUEL",
+      "salon": "A-ITIID-1-2",
+      "dia": 2,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-21",
+      "docente": "CHRISTAN",
+      "salon": "A-ITIID-1-3",
+      "dia": 2,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-31",
+      "docente": "SAID",
+      "salon": "A-ITIID-3-1",
+      "dia": 2,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-34",
+      "docente": "ALEJANDRO",
+      "salon": "A-ITIID-4-1",
+      "dia": 2,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-46",
+      "docente": "DIEGO",
+      "salon": "A-ITIID-4-2",
+      "dia": 2,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-51",
+      "docente": "ALBERTO",
+      "salon": "A-ITIID-4-3",
+      "dia": 2,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-61",
+      "docente": "JORGE",
+      "salon": "A-ITIID-7-1",
+      "dia": 2,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-64",
+      "docente": "FIDE",
+      "salon": "A-ITIID-7-2",
+      "dia": 2,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "INMERSION-01",
+      "docente": "JORGE",
+      "salon": "A-INMERSION",
+      "dia": 2,
+      "inicio": "14:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-18",
+      "docente": "AVILES",
+      "salon": "A-ITIID-1-2",
+      "dia": 2,
+      "inicio": "14:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-22",
+      "docente": "HIRAM",
+      "salon": "A-ITIID-1-3",
+      "dia": 2,
+      "inicio": "14:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-30",
+      "docente": "HUGO",
+      "salon": "A-ITIID-3-1",
+      "dia": 2,
+      "inicio": "14:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-46",
+      "docente": "DIEGO",
+      "salon": "A-ITIID-4-2",
+      "dia": 2,
+      "inicio": "14:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-48",
+      "docente": "PENDIENTE",
+      "salon": "A-ITIID-4-3",
+      "dia": 2,
+      "inicio": "14:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-57",
+      "docente": "SAID",
+      "salon": "A-ITIID-7-1",
+      "dia": 2,
+      "inicio": "14:00"
+    },
+    {
+      "asignatura": "INMERSION-02",
+      "docente": "ERNESTO",
+      "salon": "A-INMERSION",
+      "dia": 2,
+      "inicio": "15:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-32",
+      "docente": "AVILES",
+      "salon": "A-ITIID-3-1",
+      "dia": 2,
+      "inicio": "15:00"
+    },
+    {
+      "asignatura": "INMERSION-04",
+      "docente": "RAMIRO-MARTINEZ-JARAMILLO",
+      "salon": "A-INMERSION",
+      "dia": 2,
+      "inicio": "16:00"
+    },
+    {
+      "asignatura": "INMERSION-04",
+      "docente": "RAMIRO-MARTINEZ-JARAMILLO",
+      "salon": "A-INMERSION",
+      "dia": 2,
+      "inicio": "17:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-29",
+      "docente": "ERNESTO",
+      "salon": "A-ITIID-3-1",
+      "dia": 2,
+      "inicio": "17:00"
+    },
+    {
+      "asignatura": "ITIID-1-1-10",
+      "docente": "LIDIA",
+      "salon": "A-ITIID-1-1",
+      "dia": 3,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-15",
+      "docente": "ISRAEL",
+      "salon": "A-ITIID-1-2",
+      "dia": 3,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-24",
+      "docente": "MASCORRO",
+      "salon": "A-ITIID-1-3",
+      "dia": 3,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-38",
+      "docente": "HUGO",
+      "salon": "A-ITIID-4-1",
+      "dia": 3,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-43",
+      "docente": "HUMBERTO",
+      "salon": "A-ITIID-4-2",
+      "dia": 3,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-49",
+      "docente": "GLORIA",
+      "salon": "A-ITIID-4-3",
+      "dia": 3,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-55",
+      "docente": "JAMETH",
+      "salon": "A-ITIID-7-1",
+      "dia": 3,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-66",
+      "docente": "ROBERTO",
+      "salon": "A-ITIID-7-2",
+      "dia": 3,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-1-1-09",
+      "docente": "MASCORRO",
+      "salon": "A-ITIID-1-1",
+      "dia": 3,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-39",
+      "docente": "ROBERTO",
+      "salon": "A-ITIID-4-1",
+      "dia": 3,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-42",
+      "docente": "GLORIA",
+      "salon": "A-ITIID-4-2",
+      "dia": 3,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-50",
+      "docente": "HUMBERTO",
+      "salon": "A-ITIID-4-3",
+      "dia": 3,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-60",
+      "docente": "ISRAEL",
+      "salon": "A-ITIID-7-1",
+      "dia": 3,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-65",
+      "docente": "LIDIA",
+      "salon": "A-ITIID-7-2",
+      "dia": 3,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ITIID-1-1-07",
+      "docente": "CHRISTAN",
+      "salon": "A-ITIID-1-1",
+      "dia": 3,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-17",
+      "docente": "ROBERTO",
+      "salon": "A-ITIID-1-2",
+      "dia": 3,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-23",
+      "docente": "EMANUEL",
+      "salon": "A-ITIID-1-3",
+      "dia": 3,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-56",
+      "docente": "JORGE",
+      "salon": "A-ITIID-7-1",
+      "dia": 3,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-62",
+      "docente": "IRIS",
+      "salon": "A-ITIID-7-2",
+      "dia": 3,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "ITIID-1-1-08",
+      "docente": "HIRAM",
+      "salon": "A-ITIID-1-1",
+      "dia": 3,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-14",
+      "docente": "CHRISTAN",
+      "salon": "A-ITIID-1-2",
+      "dia": 3,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-25",
+      "docente": "AVILES",
+      "salon": "A-ITIID-1-3",
+      "dia": 3,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-27",
+      "docente": "GERARDO",
+      "salon": "A-ITIID-3-1",
+      "dia": 3,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-36",
+      "docente": "ALBERTO",
+      "salon": "A-ITIID-4-1",
+      "dia": 3,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-41",
+      "docente": "JAMETH",
+      "salon": "A-ITIID-4-2",
+      "dia": 3,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-52",
+      "docente": "MARCO",
+      "salon": "A-ITIID-4-3",
+      "dia": 3,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-1-1-06",
+      "docente": "ALEJANDRO",
+      "salon": "A-ITIID-1-1",
+      "dia": 3,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-14",
+      "docente": "CHRISTAN",
+      "salon": "A-ITIID-1-2",
+      "dia": 3,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-22",
+      "docente": "HIRAM",
+      "salon": "A-ITIID-1-3",
+      "dia": 3,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-28",
+      "docente": "EMANUEL",
+      "salon": "A-ITIID-3-1",
+      "dia": 3,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-37",
+      "docente": "DIEGO",
+      "salon": "A-ITIID-4-1",
+      "dia": 3,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-45",
+      "docente": "MARCO",
+      "salon": "A-ITIID-4-2",
+      "dia": 3,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-48",
+      "docente": "PENDIENTE",
+      "salon": "A-ITIID-4-3",
+      "dia": 3,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-59",
+      "docente": "ALBERTO",
+      "salon": "A-ITIID-7-1",
+      "dia": 3,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-64",
+      "docente": "FIDE",
+      "salon": "A-ITIID-7-2",
+      "dia": 3,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-1-1-12",
+      "docente": "CHRISTAN",
+      "salon": "A-ITIID-1-1",
+      "dia": 3,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-13",
+      "docente": "PENDIENTE",
+      "salon": "A-ITIID-1-2",
+      "dia": 3,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-20",
+      "docente": "ALEJANDRO",
+      "salon": "A-ITIID-1-3",
+      "dia": 3,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-31",
+      "docente": "SAID",
+      "salon": "A-ITIID-3-1",
+      "dia": 3,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-40",
+      "docente": "EMANUEL",
+      "salon": "A-ITIID-4-1",
+      "dia": 3,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-46",
+      "docente": "DIEGO",
+      "salon": "A-ITIID-4-2",
+      "dia": 3,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-51",
+      "docente": "ALBERTO",
+      "salon": "A-ITIID-4-3",
+      "dia": 3,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-58",
+      "docente": "AVILES",
+      "salon": "A-ITIID-7-1",
+      "dia": 3,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-67",
+      "docente": "HIRAM",
+      "salon": "A-ITIID-7-2",
+      "dia": 3,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-1-1-11",
+      "docente": "ERNESTO",
+      "salon": "A-ITIID-1-1",
+      "dia": 3,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-16",
+      "docente": "EMANUEL",
+      "salon": "A-ITIID-1-2",
+      "dia": 3,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-21",
+      "docente": "CHRISTAN",
+      "salon": "A-ITIID-1-3",
+      "dia": 3,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-34",
+      "docente": "ALEJANDRO",
+      "salon": "A-ITIID-4-1",
+      "dia": 3,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-46",
+      "docente": "DIEGO",
+      "salon": "A-ITIID-4-2",
+      "dia": 3,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-51",
+      "docente": "ALBERTO",
+      "salon": "A-ITIID-4-3",
+      "dia": 3,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-57",
+      "docente": "SAID",
+      "salon": "A-ITIID-7-1",
+      "dia": 3,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-67",
+      "docente": "JORGE",
+      "salon": "A-ITIID-7-2",
+      "dia": 3,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "INMERSION-01",
+      "docente": "JORGE",
+      "salon": "A-INMERSION",
+      "dia": 3,
+      "inicio": "14:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-18",
+      "docente": "AVILES",
+      "salon": "A-ITIID-1-2",
+      "dia": 3,
+      "inicio": "14:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-30",
+      "docente": "HUGO",
+      "salon": "A-ITIID-3-1",
+      "dia": 3,
+      "inicio": "14:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-35",
+      "docente": "EMANUEL",
+      "salon": "A-ITIID-4-1",
+      "dia": 3,
+      "inicio": "14:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-57",
+      "docente": "SAID",
+      "salon": "A-ITIID-7-1",
+      "dia": 3,
+      "inicio": "14:00"
+    },
+    {
+      "asignatura": "INMERSION-02",
+      "docente": "ERNESTO",
+      "salon": "A-INMERSION",
+      "dia": 3,
+      "inicio": "15:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-32",
+      "docente": "AVILES",
+      "salon": "A-ITIID-3-1",
+      "dia": 3,
+      "inicio": "15:00"
+    },
+    {
+      "asignatura": "INMERSION-04",
+      "docente": "RAMIRO-MARTINEZ-JARAMILLO",
+      "salon": "A-INMERSION",
+      "dia": 3,
+      "inicio": "16:00"
+    },
+    {
+      "asignatura": "INMERSION-03",
+      "docente": "BADILLO",
+      "salon": "A-INMERSION",
+      "dia": 3,
+      "inicio": "17:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-29",
+      "docente": "ERNESTO",
+      "salon": "A-ITIID-3-1",
+      "dia": 3,
+      "inicio": "17:00"
+    },
+    {
+      "asignatura": "ITIID-1-1-10",
+      "docente": "LIDIA",
+      "salon": "A-ITIID-1-1",
+      "dia": 4,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-15",
+      "docente": "ISRAEL",
+      "salon": "A-ITIID-1-2",
+      "dia": 4,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-24",
+      "docente": "MASCORRO",
+      "salon": "A-ITIID-1-3",
+      "dia": 4,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-38",
+      "docente": "HUGO",
+      "salon": "A-ITIID-4-1",
+      "dia": 4,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-43",
+      "docente": "HUMBERTO",
+      "salon": "A-ITIID-4-2",
+      "dia": 4,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-49",
+      "docente": "GLORIA",
+      "salon": "A-ITIID-4-3",
+      "dia": 4,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-55",
+      "docente": "JAMETH",
+      "salon": "A-ITIID-7-1",
+      "dia": 4,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-66",
+      "docente": "ROBERTO",
+      "salon": "A-ITIID-7-2",
+      "dia": 4,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-1-1-09",
+      "docente": "MASCORRO",
+      "salon": "A-ITIID-1-1",
+      "dia": 4,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-39",
+      "docente": "ROBERTO",
+      "salon": "A-ITIID-4-1",
+      "dia": 4,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-42",
+      "docente": "GLORIA",
+      "salon": "A-ITIID-4-2",
+      "dia": 4,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-50",
+      "docente": "HUMBERTO",
+      "salon": "A-ITIID-4-3",
+      "dia": 4,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-60",
+      "docente": "ISRAEL",
+      "salon": "A-ITIID-7-1",
+      "dia": 4,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-65",
+      "docente": "LIDIA",
+      "salon": "A-ITIID-7-2",
+      "dia": 4,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ITIID-1-1-07",
+      "docente": "CHRISTAN",
+      "salon": "A-ITIID-1-1",
+      "dia": 4,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-17",
+      "docente": "ROBERTO",
+      "salon": "A-ITIID-1-2",
+      "dia": 4,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-23",
+      "docente": "EMANUEL",
+      "salon": "A-ITIID-1-3",
+      "dia": 4,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-59",
+      "docente": "ALBERTO",
+      "salon": "A-ITIID-7-1",
+      "dia": 4,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-62",
+      "docente": "IRIS",
+      "salon": "A-ITIID-7-2",
+      "dia": 4,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "ITIID-1-1-08",
+      "docente": "HIRAM",
+      "salon": "A-ITIID-1-1",
+      "dia": 4,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-14",
+      "docente": "CHRISTAN",
+      "salon": "A-ITIID-1-2",
+      "dia": 4,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-25",
+      "docente": "AVILES",
+      "salon": "A-ITIID-1-3",
+      "dia": 4,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-27",
+      "docente": "GERARDO",
+      "salon": "A-ITIID-3-1",
+      "dia": 4,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-36",
+      "docente": "ALBERTO",
+      "salon": "A-ITIID-4-1",
+      "dia": 4,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-41",
+      "docente": "JAMETH",
+      "salon": "A-ITIID-4-2",
+      "dia": 4,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-52",
+      "docente": "MARCO",
+      "salon": "A-ITIID-4-3",
+      "dia": 4,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-1-1-06",
+      "docente": "ALEJANDRO",
+      "salon": "A-ITIID-1-1",
+      "dia": 4,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-14",
+      "docente": "CHRISTAN",
+      "salon": "A-ITIID-1-2",
+      "dia": 4,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-22",
+      "docente": "HIRAM",
+      "salon": "A-ITIID-1-3",
+      "dia": 4,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-28",
+      "docente": "EMANUEL",
+      "salon": "A-ITIID-3-1",
+      "dia": 4,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-37",
+      "docente": "DIEGO",
+      "salon": "A-ITIID-4-1",
+      "dia": 4,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-45",
+      "docente": "MARCO",
+      "salon": "A-ITIID-4-2",
+      "dia": 4,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-51",
+      "docente": "ALBERTO",
+      "salon": "A-ITIID-4-3",
+      "dia": 4,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-58",
+      "docente": "AVILES",
+      "salon": "A-ITIID-7-1",
+      "dia": 4,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-63",
+      "docente": "JORGE",
+      "salon": "A-ITIID-7-2",
+      "dia": 4,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-13",
+      "docente": "PENDIENTE",
+      "salon": "A-ITIID-1-2",
+      "dia": 4,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-20",
+      "docente": "ALEJANDRO",
+      "salon": "A-ITIID-1-3",
+      "dia": 4,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-31",
+      "docente": "SAID",
+      "salon": "A-ITIID-3-1",
+      "dia": 4,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-35",
+      "docente": "EMANUEL",
+      "salon": "A-ITIID-4-1",
+      "dia": 4,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-44",
+      "docente": "ALBERTO",
+      "salon": "A-ITIID-4-2",
+      "dia": 4,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-53",
+      "docente": "DIEGO",
+      "salon": "A-ITIID-4-3",
+      "dia": 4,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-58",
+      "docente": "AVILES",
+      "salon": "A-ITIID-7-1",
+      "dia": 4,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-67",
+      "docente": "HIRAM",
+      "salon": "A-ITIID-7-2",
+      "dia": 4,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-16",
+      "docente": "EMANUEL",
+      "salon": "A-ITIID-1-2",
+      "dia": 4,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-21",
+      "docente": "CHRISTAN",
+      "salon": "A-ITIID-1-3",
+      "dia": 4,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-31",
+      "docente": "SAID",
+      "salon": "A-ITIID-3-1",
+      "dia": 4,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-34",
+      "docente": "ALEJANDRO",
+      "salon": "A-ITIID-4-1",
+      "dia": 4,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-44",
+      "docente": "ALBERTO",
+      "salon": "A-ITIID-4-2",
+      "dia": 4,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-53",
+      "docente": "DIEGO",
+      "salon": "A-ITIID-4-3",
+      "dia": 4,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-64",
+      "docente": "FIDE",
+      "salon": "A-ITIID-7-2",
+      "dia": 4,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "INMERSION-01",
+      "docente": "JORGE",
+      "salon": "A-INMERSION",
+      "dia": 4,
+      "inicio": "14:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-30",
+      "docente": "HUGO",
+      "salon": "A-ITIID-3-1",
+      "dia": 4,
+      "inicio": "14:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-64",
+      "docente": "FIDE",
+      "salon": "A-ITIID-7-2",
+      "dia": 4,
+      "inicio": "14:00"
+    },
+    {
+      "asignatura": "INMERSION-02",
+      "docente": "ERNESTO",
+      "salon": "A-INMERSION",
+      "dia": 4,
+      "inicio": "15:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-32",
+      "docente": "AVILES",
+      "salon": "A-ITIID-3-1",
+      "dia": 4,
+      "inicio": "15:00"
+    },
+    {
+      "asignatura": "INMERSION-04",
+      "docente": "RAMIRO-MARTINEZ-JARAMILLO",
+      "salon": "A-INMERSION",
+      "dia": 4,
+      "inicio": "16:00"
+    },
+    {
+      "asignatura": "INMERSION-04",
+      "docente": "RAMIRO-MARTINEZ-JARAMILLO",
+      "salon": "A-INMERSION",
+      "dia": 4,
+      "inicio": "17:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-29",
+      "docente": "ERNESTO",
+      "salon": "A-ITIID-3-1",
+      "dia": 4,
+      "inicio": "17:00"
+    },
+    {
+      "asignatura": "ITIID-1-1-09",
+      "docente": "MASCORRO",
+      "salon": "A-ITIID-1-1",
+      "dia": 5,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-38",
+      "docente": "HUGO",
+      "salon": "A-ITIID-4-1",
+      "dia": 5,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-43",
+      "docente": "HUMBERTO",
+      "salon": "A-ITIID-4-2",
+      "dia": 5,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-49",
+      "docente": "GLORIA",
+      "salon": "A-ITIID-4-3",
+      "dia": 5,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-60",
+      "docente": "ISRAEL",
+      "salon": "A-ITIID-7-1",
+      "dia": 5,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-66",
+      "docente": "ROBERTO",
+      "salon": "A-ITIID-7-2",
+      "dia": 5,
+      "inicio": "07:00"
+    },
+    {
+      "asignatura": "ITIID-1-1-09",
+      "docente": "MASCORRO",
+      "salon": "A-ITIID-1-1",
+      "dia": 5,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-38",
+      "docente": "HUGO",
+      "salon": "A-ITIID-4-1",
+      "dia": 5,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-42",
+      "docente": "GLORIA",
+      "salon": "A-ITIID-4-2",
+      "dia": 5,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-50",
+      "docente": "HUMBERTO",
+      "salon": "A-ITIID-4-3",
+      "dia": 5,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-60",
+      "docente": "ISRAEL",
+      "salon": "A-ITIID-7-1",
+      "dia": 5,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-66",
+      "docente": "ROBERTO",
+      "salon": "A-ITIID-7-2",
+      "dia": 5,
+      "inicio": "08:00"
+    },
+    {
+      "asignatura": "ITIID-1-1-07",
+      "docente": "CHRISTAN",
+      "salon": "A-ITIID-1-1",
+      "dia": 5,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-13",
+      "docente": "PENDIENTE",
+      "salon": "A-ITIID-1-2",
+      "dia": 5,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-23",
+      "docente": "EMANUEL",
+      "salon": "A-ITIID-1-3",
+      "dia": 5,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-56",
+      "docente": "JORGE",
+      "salon": "A-ITIID-7-1",
+      "dia": 5,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-68",
+      "docente": "ROBERTO",
+      "salon": "A-ITIID-7-2",
+      "dia": 5,
+      "inicio": "09:00"
+    },
+    {
+      "asignatura": "ITIID-1-1-07",
+      "docente": "CHRISTAN",
+      "salon": "A-ITIID-1-1",
+      "dia": 5,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-16",
+      "docente": "EMANUEL",
+      "salon": "A-ITIID-1-2",
+      "dia": 5,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-25",
+      "docente": "AVILES",
+      "salon": "A-ITIID-1-3",
+      "dia": 5,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-39",
+      "docente": "ROBERTO",
+      "salon": "A-ITIID-4-1",
+      "dia": 5,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-44",
+      "docente": "ALBERTO",
+      "salon": "A-ITIID-4-2",
+      "dia": 5,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-52",
+      "docente": "MARCO",
+      "salon": "A-ITIID-4-3",
+      "dia": 5,
+      "inicio": "10:00"
+    },
+    {
+      "asignatura": "ITIID-1-1-08",
+      "docente": "HIRAM",
+      "salon": "A-ITIID-1-1",
+      "dia": 5,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-16",
+      "docente": "EMANUEL",
+      "salon": "A-ITIID-1-2",
+      "dia": 5,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-20",
+      "docente": "ALEJANDRO",
+      "salon": "A-ITIID-1-3",
+      "dia": 5,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-37",
+      "docente": "DIEGO",
+      "salon": "A-ITIID-4-1",
+      "dia": 5,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-44",
+      "docente": "ALBERTO",
+      "salon": "A-ITIID-4-2",
+      "dia": 5,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-52",
+      "docente": "MARCO",
+      "salon": "A-ITIID-4-3",
+      "dia": 5,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-58",
+      "docente": "AVILES",
+      "salon": "A-ITIID-7-1",
+      "dia": 5,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-63",
+      "docente": "JORGE",
+      "salon": "A-ITIID-7-2",
+      "dia": 5,
+      "inicio": "11:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-18",
+      "docente": "AVILES",
+      "salon": "A-ITIID-1-2",
+      "dia": 5,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-21",
+      "docente": "CHRISTAN",
+      "salon": "A-ITIID-1-3",
+      "dia": 5,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-31",
+      "docente": "SAID",
+      "salon": "A-ITIID-3-1",
+      "dia": 5,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-35",
+      "docente": "EMANUEL",
+      "salon": "A-ITIID-4-1",
+      "dia": 5,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-47",
+      "docente": "MARCO",
+      "salon": "A-ITIID-4-2",
+      "dia": 5,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-51",
+      "docente": "ALBERTO",
+      "salon": "A-ITIID-4-3",
+      "dia": 5,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-67",
+      "docente": "HIRAM",
+      "salon": "A-ITIID-7-2",
+      "dia": 5,
+      "inicio": "12:00"
+    },
+    {
+      "asignatura": "ITIID-1-2-18",
+      "docente": "AVILES",
+      "salon": "A-ITIID-1-2",
+      "dia": 5,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-1-3-21",
+      "docente": "CHRISTAN",
+      "salon": "A-ITIID-1-3",
+      "dia": 5,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-28",
+      "docente": "EMANUEL",
+      "salon": "A-ITIID-3-1",
+      "dia": 5,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-4-1-36",
+      "docente": "ALBERTO",
+      "salon": "A-ITIID-4-1",
+      "dia": 5,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-4-2-45",
+      "docente": "MARCO",
+      "salon": "A-ITIID-4-2",
+      "dia": 5,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-4-3-53",
+      "docente": "DIEGO",
+      "salon": "A-ITIID-4-3",
+      "dia": 5,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-7-1-57",
+      "docente": "SAID",
+      "salon": "A-ITIID-7-1",
+      "dia": 5,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "ITIID-7-2-64",
+      "docente": "FIDE",
+      "salon": "A-ITIID-7-2",
+      "dia": 5,
+      "inicio": "13:00"
+    },
+    {
+      "asignatura": "INMERSION-01",
+      "docente": "JORGE",
+      "salon": "A-INMERSION",
+      "dia": 5,
+      "inicio": "14:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-29",
+      "docente": "ERNESTO",
+      "salon": "A-ITIID-3-1",
+      "dia": 5,
+      "inicio": "14:00"
+    },
+    {
+      "asignatura": "INMERSION-05",
+      "docente": "JORGE",
+      "salon": "A-INMERSION",
+      "dia": 5,
+      "inicio": "15:00"
+    },
+    {
+      "asignatura": "ITIID-3-1-29",
+      "docente": "ERNESTO",
+      "salon": "A-ITIID-3-1",
+      "dia": 5,
+      "inicio": "15:00"
+    },
+    {
+      "asignatura": "INMERSION-03",
+      "docente": "BADILLO",
+      "salon": "A-INMERSION",
+      "dia": 5,
+      "inicio": "16:00"
+    },
+    {
+      "asignatura": "INMERSION-03",
+      "docente": "BADILLO",
+      "salon": "A-INMERSION",
+      "dia": 5,
+      "inicio": "17:00"
+    }
   ],
   "asignaciones": []
 }

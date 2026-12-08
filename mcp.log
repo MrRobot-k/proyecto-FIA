@@ -1,15 +1,15 @@
-2026-12-06 14:22:13 - Initializing server 'playwright-python-server'
-2026-12-06 14:22:13 - Registering handler for ListToolsRequest
-2026-12-06 14:22:13 - Registering handler for CallToolRequest
-2026-12-06 14:22:13 - Registering handler for ListResourcesRequest
-2026-12-06 14:22:13 - Registering handler for ReadResourceRequest
-2026-12-06 14:22:13 - Registering handler for PromptListRequest
-2026-12-06 14:22:13 - Registering handler for GetPromptRequest
-2026-12-06 14:22:13 - Registering handler for ListResourceTemplatesRequest
-2026-12-06 14:22:13 - Starting MCP Playwright server
-2026-12-06 14:22:13 - Starting MCP Playwright server via package entry point
-2026-12-06 14:22:13 - Using selector: EpollSelector
-2026-12-06 14:22:13 - Failed to validate request: 31 validation errors for ClientRequest
+2026-12-08 12:25:02 - Initializing server 'playwright-python-server'
+2026-12-08 12:25:02 - Registering handler for ListToolsRequest
+2026-12-08 12:25:02 - Registering handler for CallToolRequest
+2026-12-08 12:25:02 - Registering handler for ListResourcesRequest
+2026-12-08 12:25:02 - Registering handler for ReadResourceRequest
+2026-12-08 12:25:02 - Registering handler for PromptListRequest
+2026-12-08 12:25:02 - Registering handler for GetPromptRequest
+2026-12-08 12:25:02 - Registering handler for ListResourceTemplatesRequest
+2026-12-08 12:25:02 - Starting MCP Playwright server
+2026-12-08 12:25:02 - Starting MCP Playwright server via package entry point
+2026-12-08 12:25:02 - Using selector: EpollSelector
+2026-12-08 12:25:02 - Failed to validate request: 31 validation errors for ClientRequest
 PingRequest.method
   Input should be 'ping' [type=literal_error, input_value='server/discover', input_type=str]
     For further information visit https://errors.pydantic.dev/2.13/v/literal_error
@@ -103,103 +103,113 @@ CancelTaskRequest.method
 CancelTaskRequest.params.taskId
   Field required [type=missing, input_value={'_meta': {'io.modelconte...protocol/events': {}}}}}, input_type=dict]
     For further information visit https://errors.pydantic.dev/2.13/v/missing
-2026-12-06 14:22:13 - Message that failed validation: method='server/discover' params={'_meta': {'io.modelcontextprotocol/protocolVersion': '2026-07-28', 'io.modelcontextprotocol/clientInfo': {'name': 'opencode', 'version': '2.4.5'}, 'io.modelcontextprotocol/clientCapabilities': {'elicitation': {'form': {}, 'url': {}}, 'roots': {}, 'extensions': {'io.modelcontextprotocol/events': {}}}}} jsonrpc='2.0' id='server-discover-probe-1'
-2026-12-06 14:22:13 - Received message: root=InitializedNotification(method='notifications/initialized', params=None, jsonrpc='2.0')
-2026-12-06 14:22:13 - Received message: <mcp.shared.session.RequestResponder object at 0x7f080778e710>
-2026-12-06 14:22:13 - Processing request of type ListToolsRequest
-2026-12-06 14:22:13 - Dispatching request of type ListToolsRequest
-2026-12-06 14:22:13 - Response sent
-2026-12-06 14:22:13 - Received message: <mcp.shared.session.RequestResponder object at 0x7f080778da90>
-2026-12-06 14:22:13 - Processing request of type ListPromptsRequest
-2026-12-06 14:22:13 - Dispatching request of type ListPromptsRequest
-2026-12-06 14:22:13 - Response sent
-2026-12-06 14:22:13 - Received message: <mcp.shared.session.RequestResponder object at 0x7f0807bd15b0>
-2026-12-06 14:22:13 - Processing request of type ListResourcesRequest
-2026-12-06 14:22:13 - Dispatching request of type ListResourcesRequest
-2026-12-06 14:22:13 - Listing resources
-2026-12-06 14:22:13 - Response sent
-2026-12-06 14:22:13 - Received message: <mcp.shared.session.RequestResponder object at 0x7f0807bd08a0>
-2026-12-06 14:22:13 - Processing request of type ListResourceTemplatesRequest
-2026-12-06 14:22:13 - Dispatching request of type ListResourceTemplatesRequest
-2026-12-06 14:22:13 - Listing templates
-2026-12-06 14:22:13 - Response sent
-2026-12-06 14:22:14 - Received message: <mcp.shared.session.RequestResponder object at 0x7f0807baa690>
-2026-12-06 14:22:14 - Processing request of type ListResourcesRequest
-2026-12-06 14:22:14 - Dispatching request of type ListResourcesRequest
-2026-12-06 14:22:14 - Listing resources
-2026-12-06 14:22:14 - Response sent
-2026-12-06 14:22:14 - Received message: <mcp.shared.session.RequestResponder object at 0x7f0807ba7130>
-2026-12-06 14:22:14 - Processing request of type ListResourceTemplatesRequest
-2026-12-06 14:22:14 - Dispatching request of type ListResourceTemplatesRequest
-2026-12-06 14:22:14 - Listing templates
-2026-12-06 14:22:14 - Response sent
-2026-12-06 14:22:14 - Received message: <mcp.shared.session.RequestResponder object at 0x7f0807ba6cf0>
-2026-12-06 14:22:14 - Processing request of type ListResourcesRequest
-2026-12-06 14:22:14 - Dispatching request of type ListResourcesRequest
-2026-12-06 14:22:14 - Listing resources
-2026-12-06 14:22:14 - Response sent
-2026-12-06 14:22:14 - Received message: <mcp.shared.session.RequestResponder object at 0x7f0807784650>
-2026-12-06 14:22:14 - Processing request of type ListResourceTemplatesRequest
-2026-12-06 14:22:14 - Dispatching request of type ListResourceTemplatesRequest
-2026-12-06 14:22:14 - Listing templates
-2026-12-06 14:22:14 - Response sent
-2026-12-06 14:22:15 - Received message: <mcp.shared.session.RequestResponder object at 0x7f0807785b50>
-2026-12-06 14:22:15 - Processing request of type ListResourcesRequest
-2026-12-06 14:22:15 - Dispatching request of type ListResourcesRequest
-2026-12-06 14:22:15 - Listing resources
-2026-12-06 14:22:15 - Response sent
-2026-12-06 14:22:15 - Received message: <mcp.shared.session.RequestResponder object at 0x7f08077a9e50>
-2026-12-06 14:22:15 - Processing request of type ListResourceTemplatesRequest
-2026-12-06 14:22:15 - Dispatching request of type ListResourceTemplatesRequest
-2026-12-06 14:22:15 - Listing templates
-2026-12-06 14:22:15 - Response sent
-2026-12-06 14:22:15 - Received message: <mcp.shared.session.RequestResponder object at 0x7f080778b7a0>
-2026-12-06 14:22:15 - Processing request of type ListResourcesRequest
-2026-12-06 14:22:15 - Dispatching request of type ListResourcesRequest
-2026-12-06 14:22:15 - Listing resources
-2026-12-06 14:22:15 - Response sent
-2026-12-06 14:22:15 - Received message: <mcp.shared.session.RequestResponder object at 0x7f08077de190>
-2026-12-06 14:22:15 - Processing request of type ListResourceTemplatesRequest
-2026-12-06 14:22:15 - Dispatching request of type ListResourceTemplatesRequest
-2026-12-06 14:22:15 - Listing templates
-2026-12-06 14:22:15 - Response sent
-2026-12-06 14:22:16 - Received message: <mcp.shared.session.RequestResponder object at 0x7f08077dd710>
-2026-12-06 14:22:16 - Processing request of type ListResourcesRequest
-2026-12-06 14:22:16 - Dispatching request of type ListResourcesRequest
-2026-12-06 14:22:16 - Listing resources
-2026-12-06 14:22:16 - Response sent
-2026-12-06 14:22:16 - Received message: <mcp.shared.session.RequestResponder object at 0x7f0807bd5f30>
-2026-12-06 14:22:16 - Processing request of type ListResourceTemplatesRequest
-2026-12-06 14:22:16 - Dispatching request of type ListResourceTemplatesRequest
-2026-12-06 14:22:16 - Listing templates
-2026-12-06 14:22:16 - Response sent
-2026-12-06 14:22:17 - Received message: <mcp.shared.session.RequestResponder object at 0x7f0807c73410>
-2026-12-06 14:22:17 - Processing request of type ListResourcesRequest
-2026-12-06 14:22:17 - Dispatching request of type ListResourcesRequest
-2026-12-06 14:22:17 - Listing resources
-2026-12-06 14:22:17 - Response sent
-2026-12-06 14:22:17 - Received message: <mcp.shared.session.RequestResponder object at 0x7f0807c725d0>
-2026-12-06 14:22:17 - Processing request of type ListResourceTemplatesRequest
-2026-12-06 14:22:17 - Dispatching request of type ListResourceTemplatesRequest
-2026-12-06 14:22:17 - Listing templates
-2026-12-06 14:22:17 - Response sent
-2026-12-06 14:22:17 - Received message: <mcp.shared.session.RequestResponder object at 0x7f08077d7ee0>
-2026-12-06 14:22:17 - Processing request of type ListResourcesRequest
-2026-12-06 14:22:17 - Dispatching request of type ListResourcesRequest
-2026-12-06 14:22:17 - Listing resources
-2026-12-06 14:22:17 - Response sent
-2026-12-06 14:22:17 - Received message: <mcp.shared.session.RequestResponder object at 0x7f08077d7d80>
-2026-12-06 14:22:17 - Processing request of type ListResourceTemplatesRequest
-2026-12-06 14:22:17 - Dispatching request of type ListResourceTemplatesRequest
-2026-12-06 14:22:17 - Listing templates
-2026-12-06 14:22:17 - Response sent
-2026-12-06 14:46:45 - Received message: <mcp.shared.session.RequestResponder object at 0x7f08077c8550>
-2026-12-06 14:46:45 - Processing request of type ListResourcesRequest
-2026-12-06 14:46:45 - Dispatching request of type ListResourcesRequest
-2026-12-06 14:46:45 - Listing resources
-2026-12-06 14:46:45 - Response sent
-2026-12-06 14:46:45 - Received message: <mcp.shared.session.RequestResponder object at 0x7f08077c8cd0>
-2026-12-06 14:46:45 - Processing request of type ListResourceTemplatesRequest
-2026-12-06 14:46:45 - Dispatching request of type ListResourceTemplatesRequest
-2026-12-06 14:46:45 - Listing templates
-2026-12-06 14:46:45 - Response sent
+2026-12-08 12:25:02 - Message that failed validation: method='server/discover' params={'_meta': {'io.modelcontextprotocol/protocolVersion': '2026-07-28', 'io.modelcontextprotocol/clientInfo': {'name': 'opencode', 'version': '2.4.5'}, 'io.modelcontextprotocol/clientCapabilities': {'elicitation': {'form': {}, 'url': {}}, 'roots': {}, 'extensions': {'io.modelcontextprotocol/events': {}}}}} jsonrpc='2.0' id='server-discover-probe-1'
+2026-12-08 12:25:02 - Received message: root=InitializedNotification(method='notifications/initialized', params=None, jsonrpc='2.0')
+2026-12-08 12:25:02 - Received message: <mcp.shared.session.RequestResponder object at 0x7f66a79a2710>
+2026-12-08 12:25:02 - Processing request of type ListToolsRequest
+2026-12-08 12:25:02 - Dispatching request of type ListToolsRequest
+2026-12-08 12:25:02 - Response sent
+2026-12-08 12:25:02 - Received message: <mcp.shared.session.RequestResponder object at 0x7f66a79a1a90>
+2026-12-08 12:25:02 - Processing request of type ListPromptsRequest
+2026-12-08 12:25:02 - Dispatching request of type ListPromptsRequest
+2026-12-08 12:25:02 - Response sent
+2026-12-08 12:25:02 - Received message: <mcp.shared.session.RequestResponder object at 0x7f66a794d5b0>
+2026-12-08 12:25:02 - Processing request of type ListResourcesRequest
+2026-12-08 12:25:02 - Dispatching request of type ListResourcesRequest
+2026-12-08 12:25:02 - Listing resources
+2026-12-08 12:25:02 - Response sent
+2026-12-08 12:25:02 - Received message: <mcp.shared.session.RequestResponder object at 0x7f66a794c8a0>
+2026-12-08 12:25:02 - Processing request of type ListResourceTemplatesRequest
+2026-12-08 12:25:02 - Dispatching request of type ListResourceTemplatesRequest
+2026-12-08 12:25:02 - Listing templates
+2026-12-08 12:25:02 - Response sent
+2026-12-08 12:25:03 - Received message: <mcp.shared.session.RequestResponder object at 0x7f66a7dbe690>
+2026-12-08 12:25:03 - Processing request of type ListResourcesRequest
+2026-12-08 12:25:03 - Dispatching request of type ListResourcesRequest
+2026-12-08 12:25:03 - Listing resources
+2026-12-08 12:25:03 - Response sent
+2026-12-08 12:25:03 - Received message: <mcp.shared.session.RequestResponder object at 0x7f66a7dbb130>
+2026-12-08 12:25:03 - Processing request of type ListResourceTemplatesRequest
+2026-12-08 12:25:03 - Dispatching request of type ListResourceTemplatesRequest
+2026-12-08 12:25:03 - Listing templates
+2026-12-08 12:25:03 - Response sent
+2026-12-08 12:25:04 - Received message: <mcp.shared.session.RequestResponder object at 0x7f66a7dbacf0>
+2026-12-08 12:25:04 - Processing request of type ListResourcesRequest
+2026-12-08 12:25:04 - Dispatching request of type ListResourcesRequest
+2026-12-08 12:25:04 - Listing resources
+2026-12-08 12:25:04 - Response sent
+2026-12-08 12:25:04 - Received message: <mcp.shared.session.RequestResponder object at 0x7f66a7999c50>
+2026-12-08 12:25:04 - Processing request of type ListResourceTemplatesRequest
+2026-12-08 12:25:04 - Dispatching request of type ListResourceTemplatesRequest
+2026-12-08 12:25:04 - Listing templates
+2026-12-08 12:25:04 - Response sent
+2026-12-08 12:25:04 - Received message: <mcp.shared.session.RequestResponder object at 0x7f66a799be50>
+2026-12-08 12:25:04 - Processing request of type ListResourcesRequest
+2026-12-08 12:25:04 - Dispatching request of type ListResourcesRequest
+2026-12-08 12:25:04 - Listing resources
+2026-12-08 12:25:04 - Response sent
+2026-12-08 12:25:04 - Received message: <mcp.shared.session.RequestResponder object at 0x7f66a7d9a7b0>
+2026-12-08 12:25:04 - Processing request of type ListResourceTemplatesRequest
+2026-12-08 12:25:04 - Dispatching request of type ListResourceTemplatesRequest
+2026-12-08 12:25:04 - Listing templates
+2026-12-08 12:25:04 - Response sent
+2026-12-08 12:25:04 - Received message: <mcp.shared.session.RequestResponder object at 0x7f66a79bde50>
+2026-12-08 12:25:04 - Processing request of type ListResourcesRequest
+2026-12-08 12:25:04 - Dispatching request of type ListResourcesRequest
+2026-12-08 12:25:04 - Listing resources
+2026-12-08 12:25:04 - Response sent
+2026-12-08 12:25:04 - Received message: <mcp.shared.session.RequestResponder object at 0x7f66a79f6190>
+2026-12-08 12:25:04 - Processing request of type ListResourceTemplatesRequest
+2026-12-08 12:25:04 - Dispatching request of type ListResourceTemplatesRequest
+2026-12-08 12:25:04 - Listing templates
+2026-12-08 12:25:04 - Response sent
+2026-12-08 12:25:09 - Received message: <mcp.shared.session.RequestResponder object at 0x7f66a79f5710>
+2026-12-08 12:25:09 - Processing request of type ListResourcesRequest
+2026-12-08 12:25:09 - Dispatching request of type ListResourcesRequest
+2026-12-08 12:25:09 - Listing resources
+2026-12-08 12:25:09 - Response sent
+2026-12-08 12:25:09 - Received message: <mcp.shared.session.RequestResponder object at 0x7f66a7951f30>
+2026-12-08 12:25:09 - Processing request of type ListResourceTemplatesRequest
+2026-12-08 12:25:09 - Dispatching request of type ListResourceTemplatesRequest
+2026-12-08 12:25:09 - Listing templates
+2026-12-08 12:25:09 - Response sent
+2026-12-08 12:25:10 - Received message: <mcp.shared.session.RequestResponder object at 0x7f66a7e87650>
+2026-12-08 12:25:10 - Processing request of type ListResourcesRequest
+2026-12-08 12:25:10 - Dispatching request of type ListResourcesRequest
+2026-12-08 12:25:10 - Listing resources
+2026-12-08 12:25:10 - Response sent
+2026-12-08 12:25:10 - Received message: <mcp.shared.session.RequestResponder object at 0x7f66a7e87050>
+2026-12-08 12:25:10 - Processing request of type ListResourceTemplatesRequest
+2026-12-08 12:25:10 - Dispatching request of type ListResourceTemplatesRequest
+2026-12-08 12:25:10 - Listing templates
+2026-12-08 12:25:10 - Response sent
+2026-12-08 13:23:31 - Received message: <mcp.shared.session.RequestResponder object at 0x7f66a79efee0>
+2026-12-08 13:23:31 - Processing request of type ListResourcesRequest
+2026-12-08 13:23:31 - Dispatching request of type ListResourcesRequest
+2026-12-08 13:23:31 - Listing resources
+2026-12-08 13:23:31 - Response sent
+2026-12-08 13:23:31 - Received message: <mcp.shared.session.RequestResponder object at 0x7f66a79efe30>
+2026-12-08 13:23:31 - Processing request of type ListResourceTemplatesRequest
+2026-12-08 13:23:31 - Dispatching request of type ListResourceTemplatesRequest
+2026-12-08 13:23:31 - Listing templates
+2026-12-08 13:23:31 - Response sent
+2026-12-08 13:34:35 - Received message: <mcp.shared.session.RequestResponder object at 0x7f66a79e0550>
+2026-12-08 13:34:35 - Processing request of type ListResourcesRequest
+2026-12-08 13:34:35 - Dispatching request of type ListResourcesRequest
+2026-12-08 13:34:35 - Listing resources
+2026-12-08 13:34:35 - Response sent
+2026-12-08 13:34:35 - Received message: <mcp.shared.session.RequestResponder object at 0x7f66a79e0c30>
+2026-12-08 13:34:35 - Processing request of type ListResourceTemplatesRequest
+2026-12-08 13:34:35 - Dispatching request of type ListResourceTemplatesRequest
+2026-12-08 13:34:35 - Listing templates
+2026-12-08 13:34:35 - Response sent
+2026-12-08 13:51:06 - Received message: <mcp.shared.session.RequestResponder object at 0x7f66a79e0550>
+2026-12-08 13:51:06 - Processing request of type ListResourcesRequest
+2026-12-08 13:51:06 - Dispatching request of type ListResourcesRequest
+2026-12-08 13:51:06 - Listing resources
+2026-12-08 13:51:06 - Response sent
+2026-12-08 13:51:06 - Received message: <mcp.shared.session.RequestResponder object at 0x7f66a79e0cd0>
+2026-12-08 13:51:06 - Processing request of type ListResourceTemplatesRequest
+2026-12-08 13:51:06 - Dispatching request of type ListResourceTemplatesRequest
+2026-12-08 13:51:06 - Listing templates
+2026-12-08 13:51:06 - Response sent
