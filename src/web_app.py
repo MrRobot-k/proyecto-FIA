@@ -73,6 +73,15 @@ async def api_cargar_instancia(request) -> JSONResponse:
     return JSONResponse({"paquete": paq, "faltantes": faltantes, "vistas": vistas})
 
 
+async def api_planeacion_real(request) -> JSONResponse:
+    ruta = ROOT_DIR / "20263 PlaneaciónITIAula.xlsx"
+    if not ruta.exists():
+        return JSONResponse({"error": "No se encontró '20263 PlaneaciónITIAula.xlsx' en la raíz del proyecto."}, status_code=404)
+    paq = await run_in_threadpool(r1_data.procesar, ruta, None)
+    faltantes = await run_in_threadpool(r1_data.revisar_faltantes, paq)
+    return JSONResponse({"paquete": paq, "faltantes": faltantes, "vistas": None})
+
+
 async def api_plantilla_excel(request) -> Response:
     ruta = DATA_DIR / "plantilla_itiid.xlsx"
     if not ruta.exists():
@@ -97,8 +106,8 @@ async def api_importar_excel(request) -> JSONResponse:
         datos = await run_in_threadpool(r1_data.procesar, tmp_path, None)
         paq = {
             "version": r1_data.SCHEMA_VERSION,
-            "id": "EXCEL",
-            "nombre": getattr(archivo, "filename", "Importado desde Excel"),
+            "id": datos.get("id", "EXCEL"),
+            "nombre": datos.get("nombre") or getattr(archivo, "filename", "Importado desde Excel"),
             **datos,
             "asignaciones": [],
         }
@@ -315,10 +324,27 @@ async def api_r6_explicar(request) -> JSONResponse:
     return JSONResponse({"explicacion": texto, "reporte": reporte})
 
 
+async def api_r6_editar(request) -> JSONResponse:
+    body = await request.json()
+    paq = body["paquete"]
+    pedido = body.get("pedido", "").strip()
+    if not pedido:
+        return JSONResponse({"error": "Ingresa qué quieres editar."}, status_code=400)
+    try:
+        res = await run_in_threadpool(r6_llm_explicador.editar_con_llm, pedido, paq)
+    except Exception as e:
+        return JSONResponse({"error": f"Error al consultar el LLM: {e}"}, status_code=502)
+    if res["aplicada"]:
+        res["metricas"] = await run_in_threadpool(evaluar.evaluar_horario, res["paquete"])
+        res["vistas"] = await run_in_threadpool(r1_data._preparar_vistas, res["paquete"])
+    return JSONResponse(res)
+
+
 routes = [
     Route("/", index, methods=["GET"]),
     Route("/api/instancias", api_instancias, methods=["GET"]),
     Route("/api/instancia/{nombre}", api_cargar_instancia, methods=["GET"]),
+    Route("/api/planeacion-real", api_planeacion_real, methods=["GET"]),
     Route("/api/plantilla-excel", api_plantilla_excel, methods=["GET"]),
     Route("/api/importar-excel", api_importar_excel, methods=["POST"]),
     Route("/api/resolver", api_resolver, methods=["POST"]),
@@ -328,6 +354,7 @@ routes = [
     Route("/api/r5/extraer", api_r5_extraer, methods=["POST"]),
     Route("/api/r5/evaluar-f1", api_r5_evaluar_f1, methods=["POST"]),
     Route("/api/r6/traducir", api_r6_traducir, methods=["POST"]),
+    Route("/api/r6/editar", api_r6_editar, methods=["POST"]),
     Route("/api/r6/explicar", api_r6_explicar, methods=["POST"]),
 ]
 

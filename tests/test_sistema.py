@@ -224,6 +224,13 @@ def test_r6d_editar_con_llm_ok_y_api_caida(paq_i2: dict, monkeypatch):
         r6_llm_explicador.editar_con_llm("mueve algo", paq)
 
 
+# ------------------------------------------------------------------ R6-d Edición LLM (endpoint)
+def test_r6d_endpoint_editar_valida_pedido(paq_i2: dict):
+    client = TestClient(web_app.app)
+    r = client.post("/api/r6/editar", json={"paquete": paq_i2, "pedido": ""})
+    assert r.status_code == 400
+
+
 # ------------------------------------------------------------------ Web App
 def test_web_app_flujo_completo(paq_i2: dict):
     client = TestClient(web_app.app)
