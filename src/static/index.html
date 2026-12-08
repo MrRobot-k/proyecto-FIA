@@ -243,8 +243,9 @@
       font-weight: 700;
       background: #f1f5f9;
       white-space: nowrap;
-      width: 72px;
+      width: 112px;
       text-align: center;
+      font-size: 11.5px;
     }
     .slot-chip {
       display: block;
@@ -343,13 +344,14 @@
     <section id="tab-datos" class="panel active">
       <div class="grid-2">
         <div class="card">
-          <h2>Instancias del Kit Común (I1–I4)</h2>
+          <h2>Instancias del Sistema (I1–I5 · Base 20263 PlaneaciónITIAula.xlsx)</h2>
           <div class="toolbar">
             <div class="field" style="flex:1;">
               <label for="selInstancia">Seleccionar instancia</label>
               <select id="selInstancia"></select>
             </div>
             <button class="btn btn-primary" id="btnCargarInst">Cargar instancia</button>
+            <button class="btn btn-accent" id="btnCargarReal">Recargar Excel Real (20263)</button>
           </div>
           <p id="instDesc" style="color:var(--muted); margin:10px 0 0;"></p>
         </div>
@@ -358,7 +360,7 @@
           <h2>Importar desde Excel (R1)</h2>
           <div class="toolbar">
             <div class="field" style="flex:1;">
-              <label for="fileExcel">Archivo .xlsx (hojas: docentes, asignaturas, salones)</label>
+              <label for="fileExcel">Archivo .xlsx (libro de planeación ITIID o plantilla docentes/asignaturas/salones)</label>
               <input type="file" id="fileExcel" accept=".xlsx" />
             </div>
             <button class="btn btn-primary" id="btnSubirExcel">Importar Excel</button>
@@ -374,6 +376,7 @@
         <div class="kpi"><div class="label">Asignaturas</div><div class="val" id="kAsig">-</div></div>
         <div class="kpi"><div class="label">Salones / Aulas</div><div class="val" id="kSal">-</div></div>
         <div class="kpi"><div class="label">Horas semanales</div><div class="val" id="kHrs">-</div></div>
+        <div class="kpi"><div class="label">Ref. Manual (Horario)</div><div class="val" id="kManual">0</div></div>
         <div class="kpi"><div class="label">Restricciones extra</div><div class="val" id="kRest">0</div></div>
       </div>
 
@@ -420,6 +423,7 @@
             <label><input type="checkbox" id="chkReprogramar" /> Reprogramar (I4: mínimo cambio)</label>
           </div>
           <button class="btn btn-primary" id="btnResolver">Generar y Validar</button>
+          <button class="btn" id="btnVerManual" disabled>Ver Referencia Manual</button>
           <button class="btn btn-accent" id="btnExpExcel" disabled>Exportar Excel (.xlsx)</button>
           <button class="btn btn-accent" id="btnExpPdf" disabled>Exportar PDF (.pdf)</button>
         </div>
@@ -485,7 +489,7 @@
             <label for="selPrefEj">Cargar ejemplo anotado</label>
             <select id="selPrefEj"><option value="">-- Seleccionar ejemplo --</option></select>
           </div>
-          <textarea id="txtPref" placeholder="Ej: El docente D01 no puede los miércoles todo el día y D02 prefiere lunes de 07:00 a 10:00."></textarea>
+          <textarea id="txtPref" placeholder="Ej: El docente ROBERTO no puede los miércoles todo el día y AVILES prefiere lunes de 08:00 a 12:00."></textarea>
           <div class="toolbar" style="margin-top:10px;">
             <label style="font-size:12px;"><input type="checkbox" id="chkOllama" /> Usar Ollama local</label>
             <button class="btn btn-primary" id="btnR5Extraer">Extraer con LLM</button>
@@ -499,13 +503,15 @@
           <h2>R6 · Traductor de Cambios y Explicador de Conflictos</h2>
           <div class="field" style="margin-bottom:8px;">
             <label for="inpPedido">Pedido de cambio en lenguaje natural</label>
-            <input type="text" id="inpPedido" value="El docente D01 no puede los miércoles" />
+            <input type="text" id="inpPedido" value="El docente ROBERTO no puede los miércoles" />
           </div>
           <div class="toolbar">
             <label style="font-size:12px;"><input type="checkbox" id="chkR6Llm" /> Traducir vía LLM (sino determinista)</label>
             <button class="btn btn-primary" id="btnR6Traducir">Traducir y Reprogramar (R2)</button>
+            <button class="btn btn-accent" id="btnR6Editar">Editar con LLM (R6-d)</button>
             <button class="btn" id="btnR6Explicar">Explicar Conflictos / Horario Actual</button>
           </div>
+          <div id="r6EditStatus"></div>
           <div id="r6Salida"></div>
         </div>
       </div>
@@ -581,9 +587,11 @@
       });
 
       if (state.instancias.length > 0) {
-        const i2 = state.instancias.find((x) => x.archivo.startsWith("I2")) || state.instancias[0];
-        sel.value = i2.archivo;
-        await cargarInstancia(i2.archivo);
+        const pref = state.instancias.find((x) => x.archivo.startsWith("I5")) ||
+                     state.instancias.find((x) => x.archivo.startsWith("I2")) ||
+                     state.instancias[0];
+        sel.value = pref.archivo;
+        await cargarInstancia(pref.archivo);
       }
     }
 
@@ -604,12 +612,22 @@
       $("hdrInstancia").textContent = `${paq.id || "INST"} · ${paq.asignaturas.length} asig.`;
       $("instDesc").textContent = paq.descripcion || "";
       $("chkReprogramar").checked = Array.isArray(paq.asignaciones) && paq.asignaciones.length > 0;
-      if (paq.pedido_cambio) $("inpPedido").value = paq.pedido_cambio;
+      if (paq.pedido_cambio) {
+        $("inpPedido").value = paq.pedido_cambio;
+      } else if (Array.isArray(paq.docentes) && paq.docentes.length > 0) {
+        const refDoc = paq.docentes.find((d) => d.id === "ROBERTO") || paq.docentes[0];
+        $("inpPedido").value = `El docente ${refDoc.id} no puede los miércoles`;
+      }
+
+      const manCount = Array.isArray(paq.asignaciones_manual) ? paq.asignaciones_manual.length : 0;
+      $("btnVerManual").disabled = manCount === 0;
+      $("kManual").textContent = manCount;
 
       if (faltantes.length) {
         $("datosAlertas").innerHTML = `<div class="alert alert-warn"><strong>Revisión de faltantes:</strong><ul>${faltantes.map((f) => `<li>${esc(f)}</li>`).join("")}</ul></div>`;
       } else {
-        $("datosAlertas").innerHTML = `<div class="alert alert-ok">Revisión R1 correcta: sin faltantes ni asignaturas sin candidatos viables.</div>`;
+        const refTxt = manCount ? ` Referencia manual de hoja Horario incluida (${manCount} sesiones).` : "";
+        $("datosAlertas").innerHTML = `<div class="alert alert-ok">Revisión R1 correcta: sin faltantes ni asignaturas sin candidatos viables.${esc(refTxt)}</div>`;
       }
 
       const hrs = paq.asignaturas.reduce((acc, a) => acc + Number(a.horas_semanales || 0), 0);
@@ -623,11 +641,13 @@
       if (vistas) {
         mostrarResultados(paq, vistas, null);
       } else {
-        $("hdrEstado").textContent = "Sin generar";
+        $("hdrEstado").textContent = manCount ? `Ref. Manual (${manCount} ses.)` : "Sin generar";
         $("hdrEstado").className = "pill pill-dark";
         $("cardHorarios").style.display = "none";
         $("solverKpis").style.display = "none";
-        $("solverStatus").innerHTML = "";
+        $("solverStatus").innerHTML = manCount
+          ? `<div class="alert alert-ok">Esta instancia contiene el horario manual de referencia de la hoja <strong>Horario</strong> (${manCount} sesiones). Haz clic en <strong>Generar y Validar</strong> o <strong>Ver Referencia Manual</strong>.</div>`
+          : "";
         $("btnExpExcel").disabled = true;
         $("btnExpPdf").disabled = true;
       }
@@ -671,6 +691,16 @@
     }
 
     $("btnCargarInst").addEventListener("click", () => cargarInstancia($("selInstancia").value));
+
+    $("btnCargarReal").addEventListener("click", async () => {
+      const resp = await fetch("/api/planeacion-real");
+      const data = await resp.json();
+      if (!resp.ok) {
+        $("datosAlertas").innerHTML = `<div class="alert alert-err">${esc(data.error)}</div>`;
+        return;
+      }
+      aplicarPaquete(data.paquete, data.faltantes || [], null);
+    });
 
     $("btnSubirExcel").addEventListener("click", async () => {
       const inp = $("fileExcel");
@@ -767,7 +797,7 @@
       const ths = hdr.map((c) => `<th>${esc(c)}</th>`).join("");
       const trs = rows.map((row) => {
         const tds = row.map((celda, idx) => {
-          if (idx === 0) return `<td class="hora-col">${esc(celda)}</td>`;
+          if (idx === 0) return `<td class="hora-col">${esc(celda).replace(/\n/g, "<br>")}</td>`;
           if (!celda || celda === "—") return `<td class="empty-cell">—</td>`;
           const chips = String(celda).split(/\n(?=\[)/).map((part) => `<span class="slot-chip">${esc(part).replace(/\n/g, "<br>")}</span>`).join("");
           return `<td>${chips}</td>`;
@@ -799,6 +829,10 @@
     }
 
     $("btnResolver").addEventListener("click", resolverHorario);
+    $("btnVerManual").addEventListener("click", () => {
+      $("selMetodo").value = "manual";
+      resolverHorario();
+    });
 
     async function descargarArchivo(url, filename) {
       if (!state.paquete) return;
@@ -958,6 +992,37 @@
       if (state.metricas) {
         const movTxt = state.metricas.sesiones_movidas != null ? ` · Sesiones movidas: ${state.metricas.sesiones_movidas}` : "";
         $("r6Salida").innerHTML += `<div class="alert alert-ok" style="margin-top:8px;">Reprogramado con CP-SAT: ${state.metricas.valido ? "Válido" : "Inválido"} · Penalización blanda: ${state.metricas.penalizacion_blanda}${movTxt}</div>`;
+      }
+    });
+
+    $("btnR6Editar").addEventListener("click", async () => {
+      if (!state.paquete) return;
+      const btn = $("btnR6Editar");
+      btn.disabled = true;
+      $("r6EditStatus").innerHTML = `<div class="alert">Editando con el LLM…</div>`;
+      try {
+        const resp = await fetch("/api/r6/editar", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ paquete: state.paquete, pedido: $("inpPedido").value }),
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+          $("r6EditStatus").innerHTML = `<div class="alert alert-err">Error: ${esc(data.error)}</div>`;
+          return;
+        }
+        if (!data.aplicada) {
+          const v = ((data.reporte && data.reporte.violaciones_duras) || [])[0] || "el LLM no detectó cambios que aplicar";
+          $("r6EditStatus").innerHTML = `<div class="alert alert-err">Edición no aplicada: ${esc(v)}</div>`;
+          return;
+        }
+        state.paquete = data.paquete;
+        mostrarResultados(data.paquete, data.vistas, data.metricas);
+        $("r6EditStatus").innerHTML = `<div class="alert alert-ok">${data.cambios.length} sesión(es) editada(s) · horario válido</div><pre class="codebox">${esc(JSON.stringify(data.cambios, null, 2))}</pre>`;
+      } catch (e) {
+        $("r6EditStatus").innerHTML = `<div class="alert alert-err">Error: ${esc(String(e))}</div>`;
+      } finally {
+        btn.disabled = false;
       }
     });
 
