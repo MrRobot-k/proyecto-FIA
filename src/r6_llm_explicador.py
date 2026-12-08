@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import re
 import unicodedata
@@ -239,6 +240,105 @@ def generar_horario_llm(
 
     paquete_salida = {**paquete, "asignaciones": asignaciones}
     return paquete_salida, historial
+
+
+# ------------------------------------------------------------------ R6-d Edición directa
+CAMBIOS_PERMITIDOS = ("dia", "inicio", "docente", "salon")
+
+SISTEMA_EDICION = (
+    "Eres el editor de horarios académicos de ITIID. Recibes el horario actual y un pedido "
+    "en español. Devuelve EXCLUSIVAMENTE un JSON válido con la clave 'editar': "
+    '[{"asignatura": "..", "docente": "..", "salon": "..", "dia": 1..7, "inicio": "HH:00", '
+    '"cambios": {"dia": 1..7, "inicio": "HH:00", "docente": ".." o "salon": ".."}}]. '
+    "Identifica cada sesión a modificar por sus valores EXACTOS del horario actual. "
+    "No agregues ni elimines sesiones; no cambies nada que no te pidan. "
+    "Si el pedido no requiere cambios, responde {\"editar\": []}. Responde SOLO con JSON."
+)
+
+
+def _parsear_ediciones(crudo: str) -> list[dict]:
+    """Extrae la lista 'editar' de la salida del LLM; basura o campos incompletos -> []."""
+    try:
+        datos = _limpiar_json(crudo)
+    except Exception:
+        return []
+    if not isinstance(datos, dict):
+        return []
+    out: list[dict] = []
+    for e in datos.get("editar") or []:
+        if not isinstance(e, dict):
+            continue
+        ident = {k: e.get(k) for k in ("asignatura", "docente", "salon", "dia", "inicio")}
+        if any(v is None for v in ident.values()):
+            continue
+        cambios = e.get("cambios")
+        if not isinstance(cambios, dict):
+            continue
+        cambios = {k: v for k, v in cambios.items() if k in CAMBIOS_PERMITIDOS}
+        if cambios:
+            out.append({**ident, "cambios": cambios})
+    return out
+
+
+def aplicar_ediciones(paquete: dict, ediciones: list[dict]) -> tuple[dict, list[dict]]:
+    """Aplica ediciones sobre una copia -> (paquete_nuevo, cambios_aplicados).
+    La sesión se identifica por asignatura+docente+salon+dia+inicio exactos."""
+    nuevo = copy.deepcopy(paquete)
+    idx = {
+        (a["asignatura"], a["docente"], a["salon"], a["dia"], a["inicio"]): a
+        for a in nuevo.get("asignaciones", [])
+    }
+    ids_doc = {d["id"] for d in nuevo.get("docentes", [])}
+    ids_sal = {s["id"] for s in nuevo.get("salones", [])}
+    aplicados: list[dict] = []
+    for e in ediciones:
+        clave = (e["asignatura"], e["docente"], e["salon"], e["dia"], e["inicio"])
+        ses = idx.get(clave)
+        if ses is None:
+            continue
+        cambios = dict(e["cambios"])
+        if "docente" in cambios and cambios["docente"] not in ids_doc:
+            cambios.pop("docente")
+        if "salon" in cambios and cambios["salon"] not in ids_sal:
+            cambios.pop("salon")
+        if not cambios:
+            continue
+        ses.update(cambios)
+        del idx[clave]
+        aplicados.append({"asignatura": e["asignatura"], **cambios})
+    return nuevo, aplicados
+
+
+def construir_prompt_edicion(paquete: dict, pedido: str) -> str:
+    """Prompt para que el LLM devuelva solo las sesiones a cambiar según el pedido."""
+    return (
+        f"Pedido del usuario: {pedido}\n\n"
+        "Horario actual (asignaciones):\n"
+        f"{json.dumps(paquete.get('asignaciones', []), ensure_ascii=False, indent=2)}\n\n"
+        f"Docentes: {json.dumps(paquete.get('docentes', []), ensure_ascii=False)}\n"
+        f"Salones: {json.dumps(paquete.get('salones', []), ensure_ascii=False)}"
+    )
+
+
+def editar_con_llm(pedido: str, paquete: dict, **cfg) -> dict:
+    """-> {"aplicada": bool, "paquete": dict, "cambios": [...], "reporte": {...}}
+    El LLM solo propone: si la edición deja violaciones duras, se descarta y se
+    devuelve el paquete original. Si la API falla, la excepción se propaga."""
+    crudo = llamar_llm(
+        construir_prompt_edicion(paquete, pedido),
+        sistema=SISTEMA_EDICION,
+        **cfg,
+    )
+    ediciones = _parsear_ediciones(crudo)
+    if not ediciones:
+        return {"aplicada": False, "paquete": paquete, "cambios": [], "reporte": validar(paquete)}
+    nuevo, cambios = aplicar_ediciones(paquete, ediciones)
+    if not cambios:
+        return {"aplicada": False, "paquete": paquete, "cambios": [], "reporte": validar(paquete)}
+    rep = validar(nuevo)
+    if rep["violaciones_duras"]:
+        return {"aplicada": False, "paquete": paquete, "cambios": [], "reporte": rep}
+    return {"aplicada": True, "paquete": nuevo, "cambios": cambios, "reporte": rep}
 
 
 if __name__ == "__main__":
