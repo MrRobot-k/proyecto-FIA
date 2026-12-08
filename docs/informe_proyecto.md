@@ -5,7 +5,7 @@
 ### 1.1 Regla de diseño del sistema
 El sistema sigue estrictamente la arquitectura del **Kit Común**:
 - **El motor de optimización y el validador oficial (`src/validador.py`) deciden** qué asignaciones forman un horario válido y cuál tiene menor penalización blanda.
-- **El LLM nunca asigna clases de forma autónoma en producción**: en **R5 (`src/r5_llm_extractor.py`)** traduce preferencias en español a restricciones JSON revisables por una persona, y en **R6 (`src/r6_llm_explicador.py`)** explica conflictos detectados por el validador, traduce pedidos de cambio a restricciones fijas y genera horarios directos **únicamente con fines comparativos (P1)** sometidos al mismo validador.
+- **El LLM nunca asigna clases de forma autónoma en producción**: en **R5 (`src/r5_llm_extractor.py`)** traduce preferencias en español a restricciones JSON revisables por una persona, y en **R6 (`src/r6_llm_explicador.py`)** explica conflictos detectados por el validador, traduce pedidos de cambio a restricciones fijas y genera horarios directos **únicamente con fines comparativos (P1)** sometidos al mismo validador. El modo experimental **R6-d (`editar_con_llm`)** permite además editar sesiones puntuales del horario ya generado: el LLM solo propone los cambios y la edición **se aplica únicamente si `validador.py` reporta 0 violaciones duras**; en caso contrario el paquete queda intacto.
 
 ### 1.2 Formulación como problema de búsqueda y lógica proposicional
 Sea $A$ el conjunto de asignaturas (con $h_a$ horas semanales y grupo/cohorte opcional $g_a$), $D$ el conjunto de docentes, $S$ el conjunto de salones/aulas, $\Delta = \{1,\dots,7\}$ los días de la semana y $H$ los bloques horarios de 1 hora (`HH:00`).
@@ -46,44 +46,48 @@ Sea $A$ el conjunto de asignaturas (con $h_a$ horas semanales y grupo/cohorte op
 | **R3** | `src/r3_genetico.py` | Algoritmo genético con inicialización semi-constructiva, selección por torneo, cruza uniforme/de 1 punto, mutación, operador de reparación por conflictos y **10 corridas por instancia** con reporte estadístico. |
 | **R4** | `src/r4_busqueda_local.py` | **Backtracking con heurística de menor dominio (MRV)** y *forward checking*, operador de **reparación** por mínimos conflictos y *hill climbing* con reinicios. |
 | **R5** | `src/r5_llm_extractor.py` | Extracción de preferencias vía API OpenAI-compatible o Ollama local + métricas globales y **por tipo de restricción** (`no_disponible`, `prefiere`). |
-| **R6** | `src/r6_llm_explicador.py` | Explicación de conflictos (con respaldo determinista), traducción de pedidos de cambio (determinista o vía LLM) y generación directa de horario por LLM con rondas de corrección del validador. |
-| **Evaluación** | `src/evaluar.py`, `src/generar_instancias.py` | Instancias `I1`–`I4`, dataset anotado de preferencias (`data/preferencias_ejemplo.json`), desglose de violaciones duras por tipo, estabilidad (I4) y tabla de posiciones. |
-| **Web App** | `src/web_app.py`, `src/static/index.html` | Interfaz web (Starlette + Uvicorn) para cargar instancias o `.xlsx`, ejecutar métodos, comparar en tabla de posiciones, usar R5/R6 y descargar reportes Excel/PDF. |
+| **R6** | `src/r6_llm_explicador.py` | Explicación de conflictos (con respaldo determinista), traducción de pedidos de cambio (determinista o vía LLM), generación directa de horario por LLM con rondas de corrección del validador y edición directa puntual (R6-d) arbitrada por el validador. |
+| **Evaluación** | `src/evaluar.py`, `src/generar_instancias.py` | Instancias `I1`–`I5` reales generadas desde `20263 PlaneaciónITIAula.xlsx` (incluyendo referencia manual extraída de la hoja `Horario`), dataset `data/preferencias_ejemplo.json`, desglose de violaciones duras por tipo, estabilidad (`I4`) y tabla de posiciones. |
+| **Web App** | `src/web_app.py`, `src/static/index.html` | Interfaz web (Starlette + Uvicorn) para cargar `I1`–`I5` o recargar `20263 PlaneaciónITIAula.xlsx`, ver la referencia manual de `Horario`, ejecutar métodos, comparar posiciones, usar R5/R6 y descargar reportes Excel/PDF. |
 
 ### Ejecución rápida
 ```bash
-# Ejecutar pruebas automatizadas (27 pruebas)
+# Ejecutar pruebas automatizadas (28 pruebas)
 pytest -v
 
 # Iniciar aplicación web en http://127.0.0.1:8000
 PYTHONPATH=src python3 src/web_app.py
 
-# Comparar métodos por línea de comandos sobre una instancia
-PYTHONPATH=src python3 src/evaluar.py data/instancias/I3_itiid_completo.json --limite 8 --corridas-ag 10
+# Comparar métodos por línea de comandos sobre la planeación real completa (I5)
+PYTHONPATH=src python3 src/evaluar.py data/instancias/I5_planeacion_20263.json --limite 8 --corridas-ag 10
 ```
 
 ---
 
-## 3. Evaluación Experimental (Instancias I1–I4, Escenario C, límite = 8.0 s)
+## 3. Evaluación Experimental (Instancias I1–I5 desde `20263 PlaneaciónITIAula.xlsx`, Escenario C, límite = 5.0 s)
 
 Resultados medidos directamente con `src/evaluar.py` y el validador oficial `src/validador.py`:
 
 | Instancia | Método | Válido | Viol. Duras | Pen. Blanda | Huecos Est. | Huecos Doc. | Movidas (I4) | Tiempo (s) |
 | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **I1** (ITC-2007, 26 ses.) | **CP-SAT (R2)** | Sí | 0 | **0** | 0 | 0 | — | **0.1689** |
-| **I1** | Búsqueda Local + MRV (R4) | Sí | 0 | 0 | 0 | 0 | — | 0.4237 |
-| **I1** | Algoritmo Genético (R3, 7/7 válidas) | Sí | 0 | 0 | 0 | 0 | — | 8.0162 |
-| **I2** (ITIID 7.º, 21 ses.) | **CP-SAT (R2)** | Sí | 0 | **0** | 0 | 0 | — | **0.0819** |
-| **I2** | Búsqueda Local + MRV (R4) | Sí | 0 | 0 | 0 | 0 | — | 0.3060 |
-| **I2** | Algoritmo Genético (R3, 9/9 válidas) | Sí | 0 | 0 | 0 | 0 | — | 8.0083 |
-| **I2** | Horario Manual (Ref.) | Sí | 0 | 140 | 7 | 7 | — | — |
-| **I3** (ITIID completo, 46 ses.) | **CP-SAT (R2)** | Sí | 0 | **0** | 0 | 0 | — | **0.3382** |
-| **I3** | Algoritmo Genético (R3, 5/5 válidas) | Sí | 0 | 0 | 0 | 0 | — | 8.0097 |
-| **I3** | Búsqueda Local + MRV (R4) | Sí | 0 | 20 | 1 | 1 | — | 0.5383 |
-| **I3** | Horario Manual (Ref.) | Sí | 0 | 90 | 4 | 5 | — | — |
-| **I4** (Cambio D01 sin X, 21 ses.) | **CP-SAT (R2, reprogramar)** | Sí | 0 | **0** | 0 | 0 | **7 / 21** (14 fijas) | **0.0744** |
-| **I4** | Búsqueda Local + MRV (R4) | Sí | 0 | 0 | 0 | 0 | 20 / 21 | 0.2939 |
-| **I4** | Algoritmo Genético (R3, 10/10 válidas) | Sí | 0 | 0 | 0 | 0 | 20 / 21 | 7.7918 |
+| **I1** (ITC-2007, 26 ses.) | **CP-SAT (R2)** | Sí | 0 | **0** | 0 | 0 | — | **0.3119** |
+| **I1** | Búsqueda Local + MRV (R4) | Sí | 0 | 0 | 0 | 0 | — | 0.4631 |
+| **I1** | Algoritmo Genético (R3, 10/10 válidas) | Sí | 0 | 0 | 0 | 0 | — | 5.0162 |
+| **I2** (ITIID 7-1 y 7-2 reales, 62 ses.) | **CP-SAT (R2)** | Sí | 0 | **0** | 0 | 0 | — | **0.1648** |
+| **I2** | Algoritmo Genético (R3, 10/10 válidas) | Sí | 0 | 60 | 3 | 3 | — | 5.0295 |
+| **I2** | Horario Manual (Ref. hoja `Horario`) | Sí | 0 | 70 | 0 | 7 | — | 0.0000 |
+| **I2** | Búsqueda Local + MRV (R4) | Sí | 0 | 110 | 6 | 5 | — | 0.5759 |
+| **I3** (9 grupos regulares ITIID, 279 ses.) | **CP-SAT (R2)** | Sí | 0 | **80** | 0 | 8 | — | **0.6225** |
+| **I3** | Horario Manual (Ref. hoja `Horario`) | Sí | 0 | 700 | 0 | 70 | — | 0.0000 |
+| **I3** | Búsqueda Local + MRV (R4) | Sí | 0 | 1430 | 72 | 71 | — | 2.4831 |
+| **I3** | Algoritmo Genético (R3, 8/8 válidas) | Sí | 0 | 1900 | 61 | 129 | — | 5.1127 |
+| **I4** (Cambio real: `ROBERTO` sin X, 62 ses.) | **CP-SAT (R2, reprogramar)** | Sí | 0 | **40** | 2 | 2 | **3 / 62** (59 fijas) | **0.1842** |
+| **I4** | Búsqueda Local + MRV (R4) | Sí | 0 | 110 | 8 | 3 | 42 / 62 | 0.6169 |
+| **I4** | Algoritmo Genético (R3, 10/10 válidas) | Sí | 0 | 120 | 4 | 8 | 44 / 62 | 5.0644 |
+| **I5** (Libro completo 2026-3, 10 grupos, 299 ses.) | **CP-SAT (R2)** | Sí | 0 | **80** | 0 | 8 | — | **0.9511** |
+| **I5** | Horario Manual (Ref. hoja `Horario`) | Sí | 0 | 740 | 0 | 74 | — | 0.0000 |
+| **I5** | Búsqueda Local + MRV (R4) | Sí | 0 | 1700 | 80 | 90 | — | 3.4917 |
+| **I5** | Algoritmo Genético (R3, 8/8 válidas) | Sí | 0 | 1990 | 81 | 118 | — | 5.5316 |
 
 ---
 
@@ -94,7 +98,7 @@ Resultados medidos directamente con `src/evaluar.py` y el validador oficial `src
 - **P2. ¿Qué tan bien convierte un LLM preferencias escritas en restricciones?**
   El módulo `r5_llm_extractor.py` evalúa Precision, Recall y F1 global y desglosado por tipo (`no_disponible` vs `prefiere`) sobre `data/preferencias_ejemplo.json` (8 casos, 10 restricciones anotadas). El sistema permite comparar modelos por API y modelos locales en Ollama manteniendo una etapa obligatoria de revisión humana antes de fijar las restricciones en el optimizador.
 - **P3. ¿Qué método da mejores horarios: CP-SAT, algoritmo genético o búsqueda local?**
-  **OR-Tools CP-SAT (R2)** obtuvo el mejor desempeño global: alcanzó **0 violaciones duras y penalización blanda = 0** en las cuatro instancias en **0.07 s – 0.34 s**, superando ampliamente al horario manual de referencia (140 pts en I2 y 90 pts en I3) y logrando la máxima estabilidad en reprogramación (**solo 7 de 21 sesiones movidas** en I4 frente a 20/21 de R3 y R4). **Búsqueda Local + Backtracking MRV (R4)** fue muy rápida (< 0.54 s) y logró óptimos en I1, I2 e I4 (20 pts en I3). El **Algoritmo Genético (R3)** logró soluciones de 0 penalización en todas las instancias gracias a su inicialización constructiva y reparación de conflictos, pero consumió el límite completo de ~8 s.
+  **OR-Tools CP-SAT (R2)** obtuvo el mejor desempeño global: alcanzó **0 violaciones duras en las 5 instancias** en **0.16 s – 0.95 s**, reduciendo la penalización blanda de **70 → 0 pts** en `I2`, **700 → 80 pts** en `I3` y **740 → 80 pts** en el libro completo `I5` respecto al horario manual de referencia de coordinación (`Horario`), y logrando la máxima estabilidad en reprogramación (**solo 3 de 62 sesiones movidas** en `I4` frente a 42/62 de R4 y 44/62 de R3). **Búsqueda Local + Backtracking MRV (R4)** fue muy rápida (< 3.5 s incluso con 299 sesiones) pero con más huecos (1430 pts en `I3`, 1700 pts en `I5`), mientras que el **Algoritmo Genético (R3)** mantuvo **100 % de corridas válidas** gracias a su inicialización MRV y reparación, consumiendo el límite de ~5 s.
 - **P4. ¿Las explicaciones del LLM ayudan a entender los conflictos?**
   El módulo `r6_llm_explicador.py` traduce la lista técnica de violaciones del validador a lenguaje natural claro con sugerencias accionables (con respaldo determinista si la API no responde), facilitando la revisión por parte de la coordinación académica durante la demostración en la interfaz web.
 

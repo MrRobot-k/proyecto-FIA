@@ -221,8 +221,24 @@ p. ej. *"el docente D01 no puede los miércoles"*, y pulse **Traducir y
 Reprogramar (R2)**. El sistema lo convierte en una restricción fija, reprograma
 con el mínimo de cambios posibles y vuelve a validar.
 
-> El LLM **no** aplica cambios por su cuenta: traduce, el optimizador reprograma
-> y el validador confirma.
+**c) Editar el horario con LLM (R6-d, experimental).** Con el mismo campo de
+pedido, escriba p. ej. *"mueve Bases de Datos del martes al jueves"* y pulse
+**Editar con LLM (R6-d)**:
+
+1. El LLM recibe el horario actual y devuelve **solo las sesiones a cambiar**
+   (nunca reescribe el horario completo).
+2. Los cambios se aplican sobre una copia y el **validador los arbitra**:
+   - *"N sesión(es) editada(s) · horario válido"* → la sábana se repinta con la
+     edición y los cambios aparecen en JSON debajo del botón.
+   - *"Edición no aplicada: …"* → el horario **queda intacto** (p. ej. si la
+     edición proponía un docente no autorizado para la materia).
+   - *"Error al consultar el LLM"* → la API no respondió; no se tocó nada.
+3. Si el texto es ambiguo, el LLM puede elegir otra sesión de la misma materia:
+   revise el JSON de cambios antes de exportar.
+
+> Solo se aplican ediciones con **0 violaciones duras**. El LLM propone;
+> `validador.py` aprueba o rechaza. Sin API key válida el botón solo puede
+> mostrar el error (ver `data/llm.json`).
 
 ### 3.6 Exportar reportes Excel y PDF
 
@@ -290,7 +306,7 @@ horarios/
 | **R3** | `r3_genetico.py` | Algoritmo genético con inicialización semi-constructiva, reparación de conflictos y múltiples corridas con reporte estadístico. |
 | **R4** | `r4_busqueda_local.py` | Backtracking con heurística MRV + *forward checking*, reparación por mínimos conflictos y *hill climbing* con reinicios. |
 | **R5** | `r5_llm_extractor.py` | Traduce preferencias en español a restricciones JSON; mide Precision/Recall/F1 por tipo. |
-| **R6** | `r6_llm_explicador.py` | Explica conflictos, traduce pedidos de cambio y (solo con fines comparativos) genera horarios directos que luego pasa por el validador. |
+| **R6** | `r6_llm_explicador.py` | Explica conflictos, traduce pedidos de cambio, (solo con fines comparativos) genera horarios directos que luego pasa por el validador, y en modo experimental **R6-d** (`editar_con_llm`) propone ediciones puntuales que se aplican solo con 0 violaciones duras. |
 | Evaluación | `evaluar.py`, `generar_instancias.py` | Instancias, métricas, desglose de violaciones y tabla de posiciones. |
 | Web | `web_app.py`, `static/index.html` | Interfaz de usuario y API REST. |
 
@@ -301,7 +317,7 @@ horarios/
 | **1. Datos e Instancias (R1)** | Cargar instancias I1–I5 o importar Excel; ver detalle de asignaturas, docentes, salones y restricciones. |
 | **2. Generador y Sábanas (R1–R4)** | Configurar método, escenario y límite; generar y validar; ver las 4 vistas; exportar Excel/PDF. |
 | **3. Comparativa y Posiciones** | Ejecutar los métodos bajo las mismas condiciones y compararlos en una tabla. |
-| **4. Asistente LLM (R5/R6)** | Extraer preferencias, medir F1, traducir pedidos de cambio y explicar conflictos. |
+| **4. Asistente LLM (R5/R6)** | Extraer preferencias, medir F1, traducir pedidos de cambio, explicar conflictos y editar el horario con LLM (experimental R6-d). |
 
 ### 4.4 API web (endpoints)
 
@@ -321,6 +337,7 @@ El servidor expone una API JSON bajo `/api` (útil para integraciones):
 | POST | `/api/r5/extraer` | Extrae restricciones de texto en español. |
 | POST | `/api/r5/evaluar-f1` | Mide F1 del extractor sobre el dataset anotado. |
 | POST | `/api/r6/traducir` | Traduce un pedido de cambio y reprograma. |
+| POST | `/api/r6/editar` | Edición directa propuesta por el LLM (R6-d): devuelve `{aplicada, paquete, cambios, reporte}`; solo aplica con 0 violaciones duras. |
 | POST | `/api/r6/explicar` | Explica las violaciones del validador. |
 
 ### 4.5 Formato de la instancia JSON (Kit Común)

@@ -2,8 +2,9 @@
 
 Genera horarios académicos válidos y de baja penalización a partir de docentes,
 asignaturas y salones, comparando tres métodos de optimización (CP-SAT, algoritmo
-genético y búsqueda local) y usando LLM solo para extraer preferencias y explicar
-conflictos —nunca para asignar clases.
+genético y búsqueda local) y usando LLM solo para extraer preferencias, explicar
+conflictos y proponer ediciones puntuales al horario —siempre arbitradas por el
+validador.
 
 ## Requisitos
 
@@ -47,5 +48,7 @@ docs/    documentación
 ## Regla central
 
 El motor de optimización y `src/validador.py` **deciden** qué horario es válido.
-El LLM solo traduce preferencias en español a restricciones (R5) y explica
-conflictos (R6), siempre con revisión humana previa.
+El LLM solo traduce preferencias en español a restricciones (R5), explica
+conflictos y propone ediciones puntuales (R6, modo experimental **R6-d**) que
+**solo se aplican si el validador las aprueba con 0 violaciones duras**, siempre
+con revisión humana previa.
