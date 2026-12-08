@@ -311,10 +311,16 @@ def aplicar_ediciones(paquete: dict, ediciones: list[dict]) -> tuple[dict, list[
 
 def construir_prompt_edicion(paquete: dict, pedido: str) -> str:
     """Prompt para que el LLM devuelva solo las sesiones a cambiar según el pedido."""
+    autorizadas = [
+        {k: a.get(k) for k in ("id", "nombre", "docentes")}
+        for a in paquete.get("asignaturas", [])
+    ]
     return (
         f"Pedido del usuario: {pedido}\n\n"
         "Horario actual (asignaciones):\n"
         f"{json.dumps(paquete.get('asignaciones', []), ensure_ascii=False, indent=2)}\n\n"
+        "Asignaturas con sus docentes AUTORIZADOS (no propongas otro docente):\n"
+        f"{json.dumps(autorizadas, ensure_ascii=False, indent=2)}\n\n"
         f"Docentes: {json.dumps(paquete.get('docentes', []), ensure_ascii=False)}\n"
         f"Salones: {json.dumps(paquete.get('salones', []), ensure_ascii=False)}"
     )
