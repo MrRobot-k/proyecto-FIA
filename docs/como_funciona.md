@@ -36,7 +36,7 @@ Todo el sistema gira alrededor de **un solo contrato JSON**. Ningún módulo inv
 - **R1 traduce** el Excel y **nunca decide** asignaciones: siempre deja `asignaciones: []`.
 - **R2 / R3 / R4** son los únicos que llenan `asignaciones`.
 - **El validador (`validador.py`) es el árbitro**: válido o inválido, sin excepciones.
-- **El LLM nunca escribe el JSON final**. Solo extrae restricciones (R5) o explica (R6), y en el modo comparativo se somete al mismo validador.
+- **El LLM nunca escribe el JSON final**. Solo extrae restricciones (R5) o explica (R6), y en el modo comparativo se somete al mismo validador. La única excepción es el modo experimental **R6-d** (`editar_con_llm`), donde el LLM propone ediciones puntuales que **siempre pasan por el validador**: si dejan violaciones duras, no se aplican.
 
 ### Franjas horarias
 
@@ -312,6 +312,7 @@ Tres funciones:
 1. **`explicar(reporte, paquete)`**: manda las violaciones del validador al LLM para que las explique en español con sugerencias. Si la API falla, usa un resumen determinista (el pipeline no se cae).
 2. **`traducir_pedido(pedido, paquete)`**: traduce un pedido de cambio a una restricción fija. Tiene una versión determinista por reglas (nombres, días y horas) y otra con LLM (`traducir_pedido_llm`) que cae a la determinista si falla.
 3. **`generar_horario_llm(...)`**: le pide al LLM un horario completo, lo valida y, si hay errores, itera enviándole las violaciones (rondas de corrección). Es **solo comparativo**: sirve para demostrar que un LLM solo no garantiza factibilidad.
+4. **`editar_con_llm(pedido, paquete)`** *(experimental, R6-d)*: le pide al LLM que devuelva **solo las sesiones a cambiar** según tu pedido en español (`_parsear_ediciones` → `aplicar_ediciones`, sobre copia profunda). La edición **se aplica solo si `validar()` da 0 violaciones duras**; si la API falla, se propaga el error y el horario queda intacto. La UI la expone como el botón **"Editar con LLM"** de la pestaña 4 (`POST /api/r6/editar`).
 
 ---
 
@@ -359,7 +360,7 @@ Starlette + Uvicorn. `SÁBANA`, vistas y descargas vienen de R1.
 1. **Datos e Instancias (R1)**: elegir I1–I5, subir Excel, ver entidades cargadas.
 2. **Generador y Sábanas (R1–R4)**: escenario, método, límite de tiempo, resolver y ver las 4 vistas.
 3. **Comparativa y Posiciones**: correr todos los métodos con el mismo validador y comparar.
-4. **Asistente LLM (R5/R6)**: extraer preferencias, evaluar F1, traducir pedidos y explicar conflictos.
+4. **Asistente LLM (R5/R6)**: extraer preferencias, evaluar F1, traducir pedidos, explicar conflictos y editar el horario con LLM (experimental R6-d).
 
 ---
 
@@ -393,7 +394,7 @@ python3 -m pytest -q
 Cubren:
 
 - `tests/test_r1.py`: franjas, validación, importación, exportación y el adaptador del libro real.
-- `tests/test_sistema.py`: R1→PDF/Excel, R2 (escenarios y reprogramación), R3 (10 corridas), R4, R5 (métricas), R6 (traductor y modo directo simulado) y flujo completo de la web.
+- `tests/test_sistema.py`: R1→PDF/Excel, R2 (escenarios y reprogramación), R3 (10 corridas), R4, R5 (métricas), R6 (traductor y modo directo simulado), R6-d (edición directa por LLM, con `llamar_llm` simulado) y flujo completo de la web.
 
 ---
 
