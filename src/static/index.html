@@ -1006,7 +1006,13 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ paquete: state.paquete, pedido: $("inpPedido").value }),
         });
-        const data = await resp.json();
+        let data;
+        try {
+          data = await resp.json();
+        } catch (_) {
+          $("r6EditStatus").innerHTML = `<div class="alert alert-err">Error HTTP ${resp.status} del servidor (¿servidor sin reiniciar? Cierra y vuelve a correr <code>python3 src/web_app.py</code>)</div>`;
+          return;
+        }
         if (!resp.ok) {
           $("r6EditStatus").innerHTML = `<div class="alert alert-err">Error: ${esc(data.error)}</div>`;
           return;
